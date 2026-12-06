@@ -1,0 +1,978 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vann og avløp i Midtåsen</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* Hjemmeside som blas nedover. Hver del har sin farge: vann blå, avløp grønn, 59 A oker, resten blekk. Samme side skrives ut som brosjyre. */
+:root{
+  --bg:#ffffff; --fg:#16252a; --muted:#4a585d; --line:#d5dde0; --soft:#f1f4f5; --wall:#c9d2d5;
+  --kv:#1c5788; --vv:#b03a2e; --old:#9a6332; --avl:#5d6b70; --strompe:#2f8a6a; --egen:#b07a10;
+  --k-ink:#16252a; --k-vann:#1c5788; --k-avl:#2a6f56; --k-59:#8a5700; --k-txt:#ffffff;
+  --t-vann:#e9f1f9; --t-avl:#e7f3ee; --t-59:#f8f0e1; --t-ink:#f1f4f5;
+  --g1:#2f8a6a; --g2:#7fbf9f; --g3:#d6a63a; --g4:#b03a2e; --g5:#9aa6aa;
+  --accent:#1c5788; --map-filter:none;
+  --f-head:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-body:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --s1:4px; --s2:8px; --s3:16px; --s4:24px; --s5:40px; --s6:64px; --s7:96px;
+  --r:8px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#101a1d; --fg:#e8eef0; --muted:#a9b6ba; --line:#2c3b40; --soft:#172327; --wall:#3a4a50;
+  --kv:#7fb3e0; --vv:#ec8577; --old:#d29a62; --avl:#9aa8ad; --strompe:#5cc59d; --egen:#e3b25c;
+  --k-ink:#22343a; --k-vann:#1d4f7a; --k-avl:#205a46; --k-59:#7a4d00;
+  --t-vann:#13263a; --t-avl:#12281e; --t-59:#29200f; --t-ink:#152125;
+  --g1:#5cc59d; --g2:#2f7a5c; --g3:#d6a63a; --g4:#e0705f; --g5:#6c7a7f;
+  --accent:#7fb3e0; --map-filter:invert(.9) hue-rotate(180deg); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#101a1d; --fg:#e8eef0; --muted:#a9b6ba; --line:#2c3b40; --soft:#172327; --wall:#3a4a50;
+  --kv:#7fb3e0; --vv:#ec8577; --old:#d29a62; --avl:#9aa8ad; --strompe:#5cc59d; --egen:#e3b25c;
+  --k-ink:#22343a; --k-vann:#1d4f7a; --k-avl:#205a46; --k-59:#7a4d00;
+  --t-vann:#13263a; --t-avl:#12281e; --t-59:#29200f; --t-ink:#152125;
+  --g1:#5cc59d; --g2:#2f7a5c; --g3:#d6a63a; --g4:#e0705f; --g5:#6c7a7f;
+  --accent:#7fb3e0; --map-filter:invert(.9) hue-rotate(180deg); color-scheme:dark}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:18px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.w{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-head);font-weight:600;line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.4rem,7vw,4.4rem);letter-spacing:-.015em}
+h2{font-size:clamp(1.9rem,5vw,3rem);letter-spacing:-.01em}
+h3{font-size:1.25rem}
+p,ul,ol,dl{margin:0}
+button{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+svg text{font-family:var(--f-head)}
+.small{font-size:.92rem;color:var(--muted)}
+.lead{font-size:clamp(1.15rem,2.4vw,1.4rem);line-height:1.5}
+.stor{font-family:var(--f-head);font-weight:600;font-size:clamp(1.3rem,3vw,1.75rem);line-height:1.3;text-wrap:balance}
+.prose{display:grid;gap:var(--s3);max-width:40em}
+.prose ul{padding-left:1.2em;display:grid;gap:var(--s2)}
+
+/* faner */
+.faner{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+.faner .w{display:flex;gap:var(--s3);align-items:center;height:60px}
+.faner .navn{font-family:var(--f-head);font-weight:600;white-space:nowrap}
+.faner ul{list-style:none;padding:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+.faner ul::-webkit-scrollbar{display:none}
+.faner a{display:block;white-space:nowrap;text-decoration:none;font-family:var(--f-head);font-size:.92rem;font-weight:500;padding:8px 12px;border-radius:999px}
+.faner a:hover{background:var(--soft)}
+.faner a[aria-current="true"]{background:var(--fg);color:var(--bg)}
+@media (max-width:760px){.faner .navn{display:none}}
+
+/* deler */
+.del{display:block}
+.hode{color:var(--k-txt);padding-block:var(--s6) var(--s5)}
+.hode .w{display:grid;gap:var(--s3)}
+.hode p{font-size:clamp(1.1rem,2.3vw,1.3rem);max-width:38em;opacity:.95}
+.kropp{padding-block:var(--s6)}
+.kropp .w{display:grid;gap:var(--s6)}
+.del[data-k="ink"] .hode{background:var(--k-ink)} .del[data-k="ink"] .kropp{background:var(--t-ink)}
+.del[data-k="vann"] .hode{background:var(--k-vann)} .del[data-k="vann"] .kropp{background:var(--t-vann)}
+.del[data-k="avl"] .hode{background:var(--k-avl)} .del[data-k="avl"] .kropp{background:var(--t-avl)}
+.del[data-k="59"] .hode{background:var(--k-59)} .del[data-k="59"] .kropp{background:var(--t-59)}
+.del[data-k="lys"] .hode{background:var(--bg);color:var(--fg)} .del[data-k="lys"] .kropp{background:var(--bg)}
+.blokk{display:grid;gap:var(--s4)}
+.to{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--s5);align-items:center}
+.to.topp{align-items:start}
+.fig{display:grid;gap:var(--s3);min-width:0}
+.fig svg{width:100%;height:auto;display:block}
+.flate{background:var(--bg);border-radius:var(--r);padding:var(--s3)}
+.legend{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);font-family:var(--f-head);font-size:.9rem}
+.legend li{display:flex;gap:var(--s2);align-items:center}
+.legend svg{flex:none;width:30px;height:10px}
+.sw{display:inline-block;flex:none;width:14px;height:14px;border-radius:3px}
+.nr{flex:none;width:30px;height:30px;border-radius:50%;background:var(--fg);color:var(--bg);font-family:var(--f-head);font-weight:600;font-size:.95rem;display:inline-grid;place-items:center}
+.callouts{list-style:none;padding:0;display:grid;gap:var(--s4)}
+.callouts li{display:grid;grid-template-columns:38px minmax(0,1fr);gap:var(--s2);align-items:start}
+.callouts h3{margin-bottom:2px}
+
+/* hero */
+.hero{background:var(--k-ink);color:var(--k-txt);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + var(--s6));padding-bottom:var(--s6)}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:var(--s5);align-items:center}
+.hero .tekst{display:grid;gap:var(--s4)}
+.hero .avs{font-family:var(--f-head);font-size:1rem;opacity:.85}
+.hero .kartflate{border-radius:var(--r);overflow:hidden;background:#e9edee}
+.fakta{background:var(--bg);border-bottom:1px solid var(--line)}
+.fakta .w{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4);padding-block:var(--s5)}
+.fakta div{display:grid;gap:4px;align-content:start}
+.fakta strong{font-family:var(--f-head);font-weight:600;font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1;font-variant-numeric:tabular-nums}
+.fakta span{font-size:.95rem;color:var(--muted)}
+
+/* diagrammer i html */
+.levetid{display:grid;gap:var(--s3)}
+.lrad{display:grid;grid-template-columns:11em minmax(0,1fr);gap:var(--s3);align-items:center}
+.lrad .lab{font-family:var(--f-head);font-size:.95rem}
+.lspor{position:relative;height:34px;background:var(--soft);border-radius:4px}
+.lspor i{position:absolute;top:0;bottom:0;border-radius:4px}
+.lspor b{position:absolute;top:50%;transform:translateY(-50%);font-family:var(--f-head);font-weight:600;font-size:.85rem;padding-inline:8px;color:var(--k-txt);white-space:nowrap}
+.lakse{display:grid;grid-template-columns:11em minmax(0,1fr);gap:var(--s3)}
+.lakse div{position:relative;height:18px;font-family:var(--f-head);font-size:.8rem;color:var(--muted)}
+.lakse span{position:absolute;transform:translateX(-50%)}
+.markor{position:absolute;top:-6px;bottom:-6px;width:3px;background:var(--vv)}
+
+.stablet{display:flex;height:48px;border-radius:6px;overflow:hidden}
+.stablet span{display:grid;place-items:center;font-family:var(--f-head);font-weight:600;color:#fff;font-size:1rem;min-width:0}
+.stablet span+span{box-shadow:inset 2px 0 0 var(--bg)}
+
+.mot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4)}
+.mot>div{background:var(--bg);border-radius:var(--r);padding:var(--s4);display:grid;gap:var(--s3);align-content:start;border-top:6px solid var(--g1)}
+.mot>div.akutt{border-top-color:var(--vv)}
+.mot ul{padding-left:1.2em;display:grid;gap:var(--s2)}
+
+.befaring{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4)}
+.bblokk{display:grid;gap:var(--s2);justify-items:start;background:var(--bg);border-radius:var(--r);padding:var(--s3)}
+.bblokk h3{font-size:1rem}
+.oppg{display:flex;gap:var(--s4)}
+.oppg div{display:grid;gap:4px;justify-items:center}
+.ruter{display:grid;grid-template-columns:repeat(2,24px);gap:4px}
+.ruter i{width:24px;height:24px;border-radius:4px;background:var(--fg)}
+.ruter i.ikke{background:transparent;box-shadow:inset 0 0 0 2px var(--muted)}
+.ruter i.egen{background:var(--egen)}
+.oppg span{font-family:var(--f-head);font-size:.8rem;color:var(--muted)}
+
+.tredeler{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3)}
+.tredeler a{display:grid;gap:var(--s2);align-content:start;padding:var(--s4);border-radius:var(--r);color:var(--k-txt);text-decoration:none}
+.tredeler a h3{font-size:1.5rem}
+.tredeler a span{font-family:var(--f-head);font-size:.92rem;text-decoration:underline;text-underline-offset:3px}
+.tredeler .v{background:var(--k-vann)} .tredeler .a{background:var(--k-avl)} .tredeler .e{background:var(--k-59)}
+
+.steg{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4)}
+.steg li{display:grid;gap:var(--s3);align-content:start;background:var(--bg);border-radius:var(--r);padding:var(--s3)}
+.steg h3{display:flex;gap:var(--s2);align-items:center}
+.steg svg{width:100%;height:auto;display:block}
+
+.valg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4)}
+.valg article{background:var(--bg);border-radius:var(--r);padding:var(--s4);display:grid;gap:var(--s3);align-content:start}
+.valg ul{padding-left:1.2em;display:grid;gap:var(--s2)}
+
+.strompe{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s3)}
+.strompe li{display:grid;gap:var(--s2);justify-items:center;text-align:center;background:var(--bg);border-radius:var(--r);padding:var(--s4) var(--s3)}
+.strompe svg{width:100%;max-width:120px;height:auto}
+.strompe p{font-size:.95rem}
+.tall4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4)}
+.tall4 div{display:grid;gap:4px;align-content:start}
+.tall4 strong{font-family:var(--f-head);font-weight:600;font-size:1.4rem;line-height:1.2}
+
+.sit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4)}
+.sit article{background:var(--bg);border-radius:var(--r);padding:var(--s4);display:grid;gap:var(--s3);align-content:start;border-top:6px solid var(--fg)}
+.sit article.e{border-top-color:var(--egen)} .sit article.v{border-top-color:var(--kv)} .sit article.r{border-top-color:var(--vv)} .sit article.g{border-top-color:var(--g1)}
+.sit dl{display:grid;gap:var(--s2)}
+.sit dt{font-family:var(--f-head);font-size:.85rem;color:var(--muted);font-weight:500}
+.sit dd{margin:0}
+
+.stolper{display:grid;gap:var(--s4)}
+.stolpe{display:grid;gap:var(--s2)}
+.stolpe .t{display:flex;justify-content:space-between;gap:var(--s3);font-family:var(--f-head);flex-wrap:wrap;font-size:1.1rem}
+.stolpe .sum{font-weight:600;font-variant-numeric:tabular-nums;font-size:1.5rem}
+.bar{display:flex;height:52px;border-radius:6px;overflow:hidden;background:var(--soft)}
+.bar span{display:block;height:100%}
+.bar span+span{box-shadow:inset 2px 0 0 var(--bg)}
+.b-avl{background:var(--k-avl)} .b-kv{background:var(--kv)} .b-res{background:var(--wall)} .b-vv{background:var(--vv)}
+table{border-collapse:collapse;width:100%;font-size:.98rem;background:var(--bg);border-radius:var(--r);overflow:hidden}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-head);font-weight:500;color:var(--muted);font-size:.85rem}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl{overflow-x:auto}
+
+.gantt{display:grid;gap:var(--s4);background:var(--bg);border-radius:var(--r);padding:var(--s4)}
+.akse,.spor{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.akse span{font-family:var(--f-head);font-size:.8rem;color:var(--muted);box-shadow:inset 1px 0 0 var(--line);padding-left:4px}
+.akse span.aar{color:var(--fg);font-weight:600;box-shadow:inset 2px 0 0 var(--fg)}
+.rad{display:grid;gap:6px}
+.rad h3{font-size:1.05rem}
+.rad p{font-size:.95rem;color:var(--muted)}
+.spor{height:28px;background:var(--soft);border-radius:4px}
+.spor i{position:absolute;top:3px;bottom:3px;border-radius:3px;background:var(--fg)}
+.spor i.kv{background:var(--kv)} .spor i.avl{background:var(--k-avl)} .spor i.vv{background:transparent;box-shadow:inset 0 0 0 2px var(--vv)}
+.spor i.lys{background:transparent;box-shadow:inset 0 0 0 2px var(--kv)}
+.spor em{position:absolute;left:8px;top:4px;font-family:var(--f-head);font-style:normal;font-size:.85rem;color:var(--egen);font-weight:600}
+
+.kart{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:var(--s5);align-items:start}
+.kartflate{position:relative;border-radius:var(--r);overflow:hidden;background:var(--soft)}
+.kartflate svg{display:block;width:100%;height:auto}
+.kartflate image{filter:var(--map-filter)}
+.hero .kartflate image{filter:none}
+.opp{fill:var(--kv);fill-opacity:.4;stroke:var(--kv);stroke-width:2}
+.opp.egen{fill:var(--egen);stroke:var(--egen)}
+#kart .opp{cursor:pointer}
+#kart .opp:hover{fill-opacity:.6}
+#kart .opp[aria-pressed="true"]{fill-opacity:.9}
+.hero .opp{fill:#1c5788;stroke:#1c5788;fill-opacity:.75}
+.hero .opp.egen{fill:#b07a10;stroke:#b07a10}
+.blokknavn{font-weight:600;font-size:17px;fill:var(--fg);paint-order:stroke;stroke:var(--bg);stroke-width:4px;pointer-events:none}
+.hero .blokknavn{fill:#16252a;stroke:#ffffff}
+.oppnavn{font-weight:600;font-size:12px;fill:var(--fg);paint-order:stroke;stroke:var(--bg);stroke-width:3px;pointer-events:none}
+.hero .oppnavn{fill:#16252a;stroke:#ffffff}
+.kilde{position:absolute;right:6px;bottom:4px;font-family:var(--f-head);font-size:11px;color:#4a585d;background:#ffffff;padding:0 4px;border-radius:3px}
+.panel{display:grid;gap:var(--s3);min-width:0}
+.merk{font-family:var(--f-head);font-size:.85rem;color:var(--muted)}
+.alle-oppganger{display:none}
+
+.regler{counter-reset:r;list-style:none;padding:0;display:grid;gap:var(--s3);max-width:44em}
+.regler li{display:grid;grid-template-columns:38px minmax(0,1fr);gap:var(--s2);counter-increment:r}
+.regler li::before{content:counter(r);width:30px;height:30px;border-radius:50%;background:var(--fg);color:var(--bg);font-family:var(--f-head);font-weight:600;display:grid;place-items:center;font-size:.95rem}
+
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4) var(--s5)}
+.faq dt{font-family:var(--f-head);font-weight:600;font-size:1.15rem;margin-bottom:var(--s1)}
+.faq dd{margin:0}
+.kontakt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4)}
+.kontakt div{display:grid;gap:2px;background:var(--bg);border-radius:var(--r);padding:var(--s4)}
+.kontakt strong{font-family:var(--f-head);font-weight:600;font-size:1.15rem}
+.sel{user-select:all}
+footer{padding-block:var(--s5);color:var(--muted);font-size:.9rem}
+
+@media (max-width:860px){
+  body{font-size:17px}
+  .hero .w,.to,.kart,.valg,.mot,.kontakt,.faq,.sit,.tredeler,.steg{grid-template-columns:minmax(0,1fr)}
+  .fakta .w,.tall4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .strompe,.befaring{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lrad,.lakse{grid-template-columns:minmax(0,1fr)}
+  .lakse>span:first-child{display:none}
+  .akse span:not(.aar){font-size:0;padding:0}
+  .hode{padding-block:var(--s5) var(--s4)}
+  .kropp{padding-block:var(--s5)}
+  .kropp .w{gap:var(--s5)}
+}
+
+/* finn leiligheten din */
+.hero .w{display:block}
+.hero .tekst{max-width:44em}
+.knapp{display:inline-block;justify-self:start;background:var(--bg);color:var(--fg);font-family:var(--f-head);font-weight:600;font-size:1.1rem;text-decoration:none;padding:14px 22px;border-radius:var(--r)}
+.finn{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:var(--s5);align-items:start}
+.velg{display:grid;gap:var(--s4)}
+.trinn{display:grid;gap:var(--s3)}
+.trinn h3{font-size:1.15rem}
+.oppknapper{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2)}
+.oppknapper button,.leilknapper button{background:var(--soft);border:0;border-radius:var(--r);padding:12px;cursor:pointer;font-family:var(--f-head);text-align:left}
+.oppknapper button{font-weight:600;font-size:1.1rem;text-align:center;padding:14px 8px}
+.leilknapper{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2)}
+.leilknapper button{display:grid;gap:2px;align-content:start}
+.leilknapper b{font-weight:600}
+.leilknapper span{font-size:.85rem;color:var(--muted)}
+.oppknapper button[aria-pressed="true"],.leilknapper button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.leilknapper button[aria-pressed="true"] span{color:var(--bg)}
+.tom{padding:var(--s4);border:2px dashed var(--line);border-radius:var(--r);color:var(--muted)}
+.svarkort{border-radius:var(--r);background:var(--t-vann);padding:var(--s4);display:grid;gap:var(--s4);border-top:6px solid var(--kv)}
+.svarkort.e{background:var(--t-59);border-top-color:var(--egen)}
+.svarkort.g{background:var(--t-avl);border-top-color:var(--g1)}
+.svarkort h3{font-size:1.5rem}
+.svarkort dl{display:grid;gap:var(--s3)}
+.svarkort dt{font-family:var(--f-head);font-weight:600;font-size:1.05rem}
+.svarkort dd{margin:0}
+.lenker{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);font-family:var(--f-head)}
+.lenker a{text-underline-offset:3px}
+.kartvelg{position:sticky;top:84px}
+.viktig{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4)}
+.viktig li{background:var(--bg);border-radius:var(--r);padding:var(--s4);display:grid;gap:var(--s2);align-content:start;border-top:6px solid var(--fg)}
+.viktig li.v{border-top-color:var(--kv)} .viktig li.a{border-top-color:var(--k-avl)} .viktig li.e{border-top-color:var(--egen)}
+.viktig h3{font-size:1.3rem}
+.bare-print{display:none}
+.ansvar{background:var(--bg);border-radius:var(--r);padding:var(--s4);display:grid;gap:var(--s3);border-top:6px solid var(--kv)}
+.ansvar h3{font-size:1.5rem}
+.ansvar h4{font-family:var(--f-head);font-weight:600;font-size:1.1rem;margin:0 0 4px}
+.prose ol{padding-left:1.4em;display:grid;gap:var(--s2)}
+.prisform{display:grid;gap:var(--s4);background:var(--bg);border-radius:var(--r);padding:var(--s4)}
+.prisform label{display:grid;gap:6px;font-family:var(--f-head);font-weight:500}
+.prisform select,.prisform input[type=tel],.prisform textarea{font-family:var(--f-body);font-size:1rem;padding:12px;border:1px solid var(--muted);border-radius:6px;background:var(--bg);color:var(--fg);width:100%;box-sizing:border-box}
+.prisform fieldset{border:0;padding:0;margin:0;display:grid;gap:var(--s2)}
+.prisform legend{font-family:var(--f-head);font-weight:600;margin-bottom:var(--s2)}
+.prisform fieldset label{display:flex;gap:12px;align-items:center;font-family:var(--f-body);font-weight:400}
+.prisform input[type=checkbox]{flex:none;width:22px;height:22px;margin:0;accent-color:var(--kv)}
+.knapp.mork{background:var(--fg);color:var(--bg);border:0;cursor:pointer}
+.feil{color:var(--vv);font-family:var(--f-head);font-weight:600}
+.varsel{background:var(--soft);border-radius:var(--r);padding:var(--s4);display:grid;gap:var(--s2);border-top:6px solid var(--vv);max-width:44em}
+.varsel h3{font-size:1.3rem}
+@media (max-width:860px){
+  .finn,.viktig{grid-template-columns:minmax(0,1fr)}
+  .kartvelg{position:static}
+}
+
+/* utskrift som brosjyre */
+@media print{
+  @page{size:A4;margin:14mm}
+  :root{--bg:#fff}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-size:10.5pt}
+  .faner,.bare-skjerm{display:none!important}
+  .bare-print{display:block!important}
+  .viktig{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px}
+  .viktig li{break-inside:avoid}
+  .finn{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+  .kartvelg{position:static}
+  .alle-oppganger{display:grid!important;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .del{break-before:page}
+  .hero{padding-block:24px}
+  .hode{padding-block:20px}
+  .kropp{padding-block:20px}
+  .kropp .w{gap:24px}
+  .w{max-width:none;padding-inline:0}
+  .blokk,.steg li,.sit article,.valg article,.strompe li,.flate,table,.gantt,.mot>div{break-inside:avoid}
+  h2{font-size:22pt} h1{font-size:30pt}
+  .hero .w,.to,.kart,.valg,.mot,.kontakt,.faq{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:20px}
+  .steg,.sit,.tredeler{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px}
+  .fakta .w,.tall4,.strompe,.befaring{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px}
+  .lrad,.lakse{grid-template-columns:9em minmax(0,1fr)!important}
+  .lakse>span:first-child{display:block!important}
+  .akse span:not(.aar){font-size:.8rem!important;padding-left:4px!important}
+  .fig svg{max-height:95mm}
+  .hero .kartflate svg{max-height:120mm}
+  .fakta .w{padding-block:16px}
+}
+</style>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="w">
+    <div class="tekst">
+      <p class="avs">Øvre Ljan Boligsameie III, Midtåsen 52, 54, 57 og 59</p>
+      <h1>Nye rør for vann og avløp</h1>
+      <p class="lead">Rørene i Midtåsen er over 70 år gamle. Nå legges nytt vann og avløpet fornyes, uten at noen må rive badet sitt. Arbeidet med rør i sjaktene starter i februar 2027.</p>
+      <a class="knapp bare-skjerm" href="#din">Se hva det betyr for deg</a>
+    </div>
+  </div>
+</header>
+
+<nav class="faner" aria-label="Innhold">
+  <div class="w">
+    <span class="navn">Midtåsen</span>
+    <ul id="faneliste">
+      <li><a href="#din">Din leilighet</a></li>
+      <li><a href="#kort">Kort fortalt</a></li>
+      <li><a href="#pris">Be om pris</a></li>
+      <li><a href="#bakgrunn">Bakgrunn</a></li>
+      <li><a href="#losningen">Løsningen</a></li>
+      <li><a href="#vann">Vann</a></li>
+      <li><a href="#varmtvann">Varmtvann</a></li>
+      <li><a href="#avlop">Avløp</a></li>
+      <li><a href="#m59a">59 A</a></li>
+      <li><a href="#deg">Hvis du</a></li>
+      <li><a href="#kostnad">Kostnad</a></li>
+      <li><a href="#plan">Tidsplan</a></li>
+      <li><a href="#regler">Regler</a></li>
+      <li><a href="#sporsmal">Spørsmål</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- DIN LEILIGHET -->
+<section class="del" id="din" data-k="lys">
+  <div class="kropp"><div class="w">
+    <div class="finn">
+      <div class="velg">
+        <div class="prose">
+          <h2>Hva betyr dette for deg?</h2>
+          <p class="lead bare-skjerm">Velg oppgangen og leiligheten din. Da ser du hva som skjer hos deg, om du må gjøre noe, hva det koster og når.</p>
+          <p class="lead bare-print">Finn oppgangen din i kartet og i listene. Fellesprosjektet gjelder alle, med unntakene som står ved navnet ditt. Midtåsen 59 A har et eget prosjekt.</p>
+        </div>
+        <div class="trinn bare-skjerm"><h3>1. Oppgangen din</h3><div class="oppknapper" id="oppknapper"></div></div>
+        <div class="trinn bare-skjerm" id="trinn2" hidden><h3>2. Leiligheten din</h3><p class="small">3. etasje øverst, slik huset står.</p><div class="leilknapper" id="leilknapper"></div></div>
+        <div class="bare-skjerm" id="svar" aria-live="polite"><p class="tom">Velg oppgangen din over, eller trykk på den i kartet.</p></div>
+      </div>
+      <div class="fig kartvelg">
+        <div class="kartflate">
+          <svg id="kart" viewBox="95 90 350 520" role="group" aria-label="Kart over Midtåsen 52, 54, 57 og 59, delt i oppganger">
+            <image href="kart-midtasen.png" x="0" y="0" width="503" height="705"/>
+            <g id="kart-opp"></g>
+            <g class="oppnavn"><text x="212" y="145" text-anchor="middle">A</text><text x="221" y="210" text-anchor="middle">B</text><text x="153" y="280" text-anchor="middle">B</text><text x="162" y="345" text-anchor="middle">A</text><text x="391" y="280" text-anchor="middle">A</text><text x="397" y="345" text-anchor="middle">B</text><text x="143" y="495" text-anchor="middle">A</text><text x="152" y="558" text-anchor="middle">B</text></g>
+            <g class="blokknavn"><text x="186" y="178" text-anchor="end">57</text><text x="126" y="315" text-anchor="end">59</text><text x="366" y="315" text-anchor="end">52</text><text x="116" y="530" text-anchor="end">54</text></g>
+          </svg>
+          <span class="kilde">Kart: © Kartverket</span>
+        </div>
+        <ul class="legend"><li><span class="sw" style="background:var(--kv)"></span>Fellesprosjektet</li><li><span class="sw" style="background:var(--egen)"></span>Eget prosjekt</li></ul>
+      </div>
+    </div>
+    <div class="alle-oppganger" id="alle-oppganger"></div>
+  </div></div>
+</section>
+
+<!-- KORT FORTALT -->
+<section class="del" id="kort" data-k="ink">
+  <div class="hode"><div class="w"><h2>Det viktigste på ett minutt</h2></div></div>
+  <div class="kropp"><div class="w">
+    <ul class="viktig">
+      <li class="v"><h3>Nytt vann i den gamle søppelsjakten</h3><p>Rør for kaldtvann, varmtvann og sirkulasjon, klare for felles varmtvann. Et rørskap i gangen i hver etasje. Ingen må rive badet sitt.</p></li>
+      <li><h3>Oppstart i februar 2027</h3><p>Rørene i sjaktene legges én oppgang om gangen. Ingen oppgang blir planlagt eller startet før beboerne der er informert.</p></li>
+      <li class="v"><h3>Alt skjer utenfor leiligheten</h3><p>Sameiet legger stammen klar ute i oppgangen. Det er ikke krav om at du gjør noe inne hos deg nå, for vannrørene lekker ikke i dag.</p></li>
+      <li class="a"><h3>Avløpet får et nytt rør inni det gamle</h3><p>Ingen vegger rives. Toalett og sluk kan ikke brukes i en kort periode, og du får beskjed i god tid.</p></li>
+      <li><h3>Ca. 73 000 kr per seksjon</h3><p>Det er fellesdelen. Tallene er fra mars 2026. Materialer og prisindeks går opp 1. januar 2027, så beløpet blir høyere.</p></li>
+      <li class="e"><h3>59 A planlegges for seg</h3><p>Oppgangen holdes utenfor fellesprosjektet. Planen lages sammen med beboerne der.</p></li>
+    </ul>
+    <div class="ansvar">
+      <h3>Hvem har ansvar for hva</h3>
+      <div class="to topp">
+        <div><h4>Sameiet</h4><p>Sameiet skal legge til rette. Derfor legges den nye stammen klar ute i oppgangen, med et rørskap i gangen og en ventil til hver leilighet.</p></div>
+        <div><h4>Du som beboer</h4><p>Du har ansvar for rørene inne i leiligheten din. Den dagen det lekker, eller når du pusser opp, kobler du deg på stammen i gangen. Det gjelder enten du gjør det nå eller om mange år.</p></div>
+      </div>
+      <p>Vi anbefaler at du tar dette med i planene for vedlikehold av kjøkken, WC og bad, så du vet at koblingen må med.</p>
+    </div>
+    <p class="lead">Vil du ha pris på nytt bad, WC eller rørskap i leiligheten? <a href="#pris">Be om pris her</a>. Vil du vite mer, bla videre. Fanene øverst tar deg rett til det du lurer på.</p>
+  </div></div>
+</section>
+
+<!-- BE OM PRIS -->
+<section class="del" id="pris" data-k="vann">
+  <div class="hode"><div class="w"><h2>Be om pris på bad, WC eller rørskap</h2><p>Vil du gjøre klart med rørskap i leiligheten, eller pusse opp bad eller WC samtidig? Da må du melde fra selv. Du får en pris før noe blir gjort, og du bestemmer selv.</p></div></div>
+  <div class="kropp"><div class="w">
+    <div class="to topp">
+      <form class="prisform bare-skjerm" id="prisform" novalidate>
+        <label>Leiligheten din<select id="p-sek"><option value="">Velg seksjon</option></select></label>
+        <fieldset><legend>Hva vil du ha pris på?</legend>
+          <label><input type="checkbox" name="hva" value="Rørskap i leiligheten med tilførsel fra rørskapet i gangen">Rørskap i leiligheten med tilførsel fra gangen</label>
+          <label><input type="checkbox" name="hva" value="Nytt bad">Nytt bad</label>
+          <label><input type="checkbox" name="hva" value="Nytt WC">Nytt WC</label>
+        </fieldset>
+        <label>Telefonnummeret ditt<input type="tel" id="p-tlf" autocomplete="tel" inputmode="tel"></label>
+        <label>Noe vi bør vite?<textarea id="p-kom" rows="3"></textarea></label>
+        <p class="feil" id="p-feil" role="alert" hidden></p>
+        <button type="submit" class="knapp mork">Send forespørsel</button>
+        <p class="small">Knappen åpner e-posten din med alt ferdig utfylt. Den går til Morten Hofstad i Byggeveiledning, med kopi til styreleder Bjørn Eieland.</p>
+      </form>
+      <div class="prose">
+        <h3 style="font-size:1.5rem">Slik går det til</h3>
+        <ol>
+          <li>Du sender forespørselen.</li>
+          <li>Vi avtaler en befaring hos deg.</li>
+          <li>Du får en skriftlig pris.</li>
+          <li>Du bestemmer om du vil, og når.</li>
+        </ol>
+        <p>Rørskapet i leiligheten varsles for seg, utenfor arbeidet i sjakten. Meld fra tidlig, så kan det gjøres mens rørleggeren likevel er i oppgangen din.</p>
+        <p class="bare-print">Send e-post til morten@byggeveiledning.no eller ring 980 55 052. Skriv seksjonsnummeret ditt og hva du vil ha pris på.</p>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- BAKGRUNN -->
+<section class="del" id="bakgrunn" data-k="ink">
+  <div class="hode"><div class="w"><h2>Derfor gjør vi noe nå</h2><p>Rørene har passert forventet levetid. De virker i dag, men risikoen for brudd øker for hvert år.</p></div></div>
+  <div class="kropp"><div class="w">
+    <div class="blokk">
+      <div class="to topp">
+        <div class="prose">
+          <p class="stor">Avløpsrørene av støpejern er forventet å vare 40–60 år. Våre er rundt 70.</p>
+          <p>Sameiet bestilte en uavhengig tilstandsvurdering av avløpet. Den viste rust innvendig og tynnere rørvegger. Det er vanlig slitasje etter så mange år. Det ble ikke funnet lekkasjer, men rapporten sier at faren for svikt øker tydelig fra nå.</p>
+          <p>Gamle støpejernsrør ryker gjerne brått, ofte i skjøtene. Vannrørene av kobber er like gamle.</p>
+        </div>
+        <div class="flate levetid" role="img" aria-label="Forventet levetid for støpejern er 40 til 60 år. Rørene i Midtåsen er rundt 70 år. Etter rørfornying får avløpet 40 til 50 nye år.">
+          <div class="lrad"><span class="lab">Forventet levetid</span><div class="lspor"><i style="left:50%;width:25%;background:var(--g3)"></i><b style="left:50%;color:#16252a">40–60 år</b><i class="markor" style="left:87.5%"></i></div></div>
+          <div class="lrad"><span class="lab">Rørene i Midtåsen</span><div class="lspor"><i style="left:0;width:87.5%;background:var(--vv)"></i><b style="left:0">ca. 70 år</b></div></div>
+          <div class="lrad"><span class="lab">Etter rørfornying</span><div class="lspor"><i style="left:0;width:62.5%;background:var(--g1)"></i><b style="left:0">40–50 nye år</b></div></div>
+          <div class="lakse"><span></span><div><span style="left:0">0</span><span style="left:25%">20</span><span style="left:50%">40</span><span style="left:75%">60</span><span style="left:100%">80 år</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="blokk">
+      <h3 style="font-size:1.6rem">Planlagt arbeid eller akutt reparasjon</h3>
+      <div class="mot">
+        <div><h3>Når vi planlegger</h3><ul><li>Sameiet velger tidspunktet.</li><li>Prisen er kjent før arbeidet starter.</li><li>Arbeidet skjer i gangene, ikke i badene.</li><li>Alle får beskjed i god tid.</li></ul></div>
+        <div class="akutt"><h3>Når noe ryker</h3><ul><li>Vann renner gjennom flere etasjer.</li><li>Bad og tak hos naboene under må repareres.</li><li>Forsikringssak og egenandeler.</li><li>Sameiet må ta raske beslutninger under press.</li></ul></div>
+      </div>
+    </div>
+    <div class="blokk">
+      <div class="to topp">
+        <div class="prose">
+          <h3 style="font-size:1.6rem">Vi har vært hjemme hos dere</h3>
+          <p>I juni 2026 gikk vi gjennom alle fire blokkene, én dag per blokk. 40 av 48 leiligheter ble befart og fotografert. Vi så på bad, sjakter, rørskap og varmtvannsberedere.</p>
+          <p>Det er nok til å planlegge. Vi vet hvordan sjaktene og rørene ligger. Vannet skal legges i gangene, så vi trenger ikke inn i hver leilighet nå. De siste åtte tar vi den dagen noe skal gjøres hos dem.</p>
+        </div>
+        <div class="befaring" id="befaring" aria-label="Befarte leiligheter per oppgang, 3. etasje øverst"></div>
+      </div>
+      <ul class="legend"><li><span class="sw" style="background:var(--fg)"></span>Befart</li><li><span class="sw" style="box-shadow:inset 0 0 0 2px var(--muted)"></span>Ikke befart ennå</li></ul>
+    </div>
+    <div class="blokk">
+      <div class="prose">
+        <h3 style="font-size:1.6rem">Badene våre er svært ulike</h3>
+        <p>I kartleggingen i 2025 svarte 43 av 48 seksjoner. Mange har pusset opp de siste årene. Derfor river vi ikke bad for å få nye rør. Det ville ødelagt store verdier for mange av dere.</p>
+      </div>
+      <div class="flate" style="display:grid;gap:var(--s3)">
+        <div class="stablet" role="img" aria-label="Badenes alder: 5 etter 2020, 16 fra 2010 til 2019, 14 fra 2000 til 2009, 5 før 1990, 3 med alt nytt">
+          <span style="width:11.6%;background:var(--g1)">5</span><span style="width:37.2%;background:var(--g2)">16</span><span style="width:32.6%;background:var(--g3)">14</span><span style="width:11.6%;background:var(--g4)">5</span><span style="width:7%;background:var(--g5)">3</span>
+        </div>
+        <ul class="legend">
+          <li><span class="sw" style="background:var(--g1)"></span>Bad fra etter 2020</li><li><span class="sw" style="background:var(--g2)"></span>2010–2019</li>
+          <li><span class="sw" style="background:var(--g3)"></span>2000–2009</li><li><span class="sw" style="background:var(--g4)"></span>Før 1990</li>
+          <li><span class="sw" style="background:var(--g5)"></span>Har allerede skiftet rør og bad</li>
+        </ul>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- LØSNINGEN -->
+<section class="del" id="losningen" data-k="lys">
+  <div class="hode"><div class="w"><h2>Løsningen i ett bilde</h2><p>Nye rør der det gir minst inngrep. Ingen må rive badet sitt.</p></div></div>
+  <div class="kropp"><div class="w">
+    <div class="to">
+      <div class="fig">
+        <svg viewBox="0 0 420 440" role="img" aria-label="Snitt av en oppgang: ny vannstamme i søppelsjakten, rørskap i gangen, koblingspunkt ved hovedinntaket og fornyet avløp i leilighetene">
+          <path d="M20 80 L210 24 L400 80" fill="none" stroke="var(--wall)" stroke-width="3"/>
+          <rect x="20" y="80" width="380" height="330" fill="var(--bg)" stroke="var(--wall)" stroke-width="3"/>
+          <rect x="150" y="80" width="120" height="270" fill="var(--t-vann)"/>
+          <g stroke="var(--wall)" stroke-width="3"><line x1="20" y1="170" x2="400" y2="170"/><line x1="20" y1="260" x2="400" y2="260"/><line x1="20" y1="350" x2="400" y2="350"/>
+            <line x1="150" y1="80" x2="150" y2="350"/><line x1="270" y1="80" x2="270" y2="350"/></g>
+          <rect x="160" y="80" width="26" height="330" fill="var(--soft)" stroke="var(--line)"/>
+          <g font-size="15" fill="var(--muted)"><text x="30" y="104">Leilighet</text><text x="280" y="104">Leilighet</text><text x="194" y="104">Gang</text><text x="30" y="392">Kjeller</text></g>
+          <g stroke-width="10" stroke-linecap="round"><line x1="110" y1="130" x2="110" y2="400" stroke="var(--avl)"/><line x1="310" y1="130" x2="310" y2="400" stroke="var(--avl)"/></g>
+          <g stroke-width="3.5"><line x1="110" y1="130" x2="110" y2="400" stroke="var(--strompe)"/><line x1="310" y1="130" x2="310" y2="400" stroke="var(--strompe)"/></g>
+          <path d="M173 392 V122" stroke="var(--kv)" stroke-width="5" stroke-dasharray="9 6" fill="none"/>
+          <g stroke="var(--kv)" stroke-width="3" stroke-dasharray="4 4"><line x1="173" y1="140" x2="196" y2="140"/><line x1="173" y1="230" x2="196" y2="230"/><line x1="173" y1="320" x2="196" y2="320"/><line x1="173" y1="385" x2="200" y2="385"/></g>
+          <g fill="var(--bg)" stroke="var(--fg)" stroke-width="2.5"><rect x="196" y="124" width="44" height="32" rx="2"/><rect x="196" y="214" width="44" height="32" rx="2"/><rect x="196" y="304" width="44" height="32" rx="2"/><rect x="200" y="372" width="60" height="26" rx="2"/></g>
+          <g font-size="15" font-weight="600">
+            <circle cx="173" cy="56" r="15" fill="var(--fg)"/><text x="173" y="61" text-anchor="middle" fill="var(--bg)">1</text>
+            <circle cx="256" cy="196" r="15" fill="var(--fg)"/><text x="256" y="201" text-anchor="middle" fill="var(--bg)">2</text>
+            <circle cx="230" cy="425" r="15" fill="var(--fg)"/><text x="230" y="430" text-anchor="middle" fill="var(--bg)">3</text>
+            <circle cx="345" cy="196" r="15" fill="var(--fg)"/><text x="345" y="201" text-anchor="middle" fill="var(--bg)">4</text>
+          </g>
+          <g stroke="var(--fg)" stroke-width="1.2"><line x1="173" y1="71" x2="173" y2="122"/><line x1="246" y1="186" x2="230" y2="157"/><line x1="230" y1="410" x2="230" y2="398"/><line x1="330" y1="196" x2="315" y2="196"/></g>
+        </svg>
+        <ul class="legend">
+          <li><svg viewBox="0 0 30 10"><line x1="0" y1="5" x2="30" y2="5" stroke="var(--kv)" stroke-width="3" stroke-dasharray="6 4"/></svg>Ny vannstamme, uten vann inntil videre</li>
+          <li><svg viewBox="0 0 30 10"><line x1="0" y1="5" x2="30" y2="5" stroke="var(--avl)" stroke-width="9"/><line x1="0" y1="5" x2="30" y2="5" stroke="var(--strompe)" stroke-width="3"/></svg>Avløp med ny strømpe inni</li>
+        </ul>
+      </div>
+      <ol class="callouts">
+        <li><span class="nr">1</span><div><h3>Ny vannstamme i søppelsjakten</h3><p>Den gamle søppelsjakten går fra kjelleren og helt opp. Der legges de nye vannrørene.</p></div></li>
+        <li><span class="nr">2</span><div><h3>Rørskap i gangen i hver etasje</h3><p>Ved søppelluken kommer et rørskap med en stengt ventil til hver leilighet.</p></div></li>
+        <li><span class="nr">3</span><div><h3>Koblingspunkt ved hovedinntaket</h3><p>Stammen føres ned til hovedinntaket i kjelleren, men står uten vann. Dagens vann virker som før.</p></div></li>
+        <li><span class="nr">4</span><div><h3>Avløpet fornyes innenfra</h3><p>Støpejernsrørene får en ny strømpe inni. Badene rives ikke.</p></div></li>
+      </ol>
+    </div>
+    <div class="tredeler">
+      <a class="v" href="#vann"><h3>Vann</h3><p>Ny stamme i søppelsjakten med rørskap i gangen. Står klar til den trengs.</p><span>Les om vannet</span></a>
+      <a class="a" href="#avlop"><h3>Avløp</h3><p>Rørfornying innenfra. 40–50 nye år uten å rive.</p><span>Les om avløpet</span></a>
+      <a class="e" href="#m59a"><h3>59 A</h3><p>Eget prosjekt med eget møte, utenfor fellesprosjektet.</p><span>Les om 59 A</span></a>
+    </div>
+  </div></div>
+</section>
+
+<!-- VANN -->
+<section class="del" id="vann" data-k="vann">
+  <div class="hode"><div class="w"><h2>Vannet: klart før noe ryker</h2><p>Den nye stammen legges nå, mens de gamle rørene fortsatt virker. Den står klar, uten vann, til den trengs.</p></div></div>
+  <div class="kropp"><div class="w">
+    <div class="to">
+      <div class="fig flate">
+        <svg viewBox="0 0 400 300" role="img" aria-label="Rørskap i gangen med kaldtvann og varmtvann og en stengt ventil til venstre og høyre leilighet">
+          <rect x="40" y="20" width="60" height="260" fill="var(--soft)" stroke="var(--line)"/>
+          <text x="70" y="296" text-anchor="middle" font-size="13" fill="var(--muted)">Søppelsjakten</text>
+          <g stroke-width="4" stroke-dasharray="8 5"><line x1="58" y1="20" x2="58" y2="280" stroke="var(--kv)"/><line x1="70" y1="20" x2="70" y2="280" stroke="var(--vv)"/><line x1="82" y1="20" x2="82" y2="280" stroke="var(--vv)" opacity=".55"/></g>
+          <rect x="140" y="70" width="200" height="150" rx="4" fill="var(--bg)" stroke="var(--fg)" stroke-width="3"/>
+          <g stroke-width="3" stroke-dasharray="6 4"><line x1="58" y1="120" x2="320" y2="120" stroke="var(--kv)"/><line x1="70" y1="170" x2="320" y2="170" stroke="var(--vv)"/></g>
+          <g fill="var(--bg)" stroke="var(--fg)" stroke-width="2.5"><circle cx="210" cy="120" r="10"/><circle cx="280" cy="120" r="10"/><circle cx="210" cy="170" r="10"/><circle cx="280" cy="170" r="10"/></g>
+          <g stroke="var(--fg)" stroke-width="2.5"><line x1="210" y1="111" x2="210" y2="129"/><line x1="280" y1="111" x2="280" y2="129"/><line x1="210" y1="161" x2="210" y2="179"/><line x1="280" y1="161" x2="280" y2="179"/></g>
+          <g font-size="14" fill="var(--fg)" text-anchor="middle"><text x="210" y="208">Venstre</text><text x="280" y="208">Høyre</text></g>
+          <text x="240" y="58" text-anchor="middle" font-size="16" fill="var(--fg)" font-weight="600">Rørskap i gangen</text>
+          <text x="240" y="250" text-anchor="middle" font-size="13" fill="var(--muted)">Ventilene er stengt</text>
+        </svg>
+        <ul class="legend"><li><svg viewBox="0 0 30 10"><line x1="0" y1="5" x2="30" y2="5" stroke="var(--kv)" stroke-width="3" stroke-dasharray="6 4"/></svg>Kaldtvann</li><li><svg viewBox="0 0 30 10"><line x1="0" y1="5" x2="30" y2="5" stroke="var(--vv)" stroke-width="3" stroke-dasharray="6 4"/></svg>Varmtvann og sirkulasjon</li></ul>
+      </div>
+      <div class="prose">
+        <p class="stor">Ett rørskap i gangen i hver etasje, med en ventil til hver leilighet.</p>
+        <p>Skapet monteres ute i gangen, ved den gamle søppelluken. Herfra går vannet inn til deg den dagen du vil, eller den dagen det trengs. Hver leilighet kan kobles for seg, uten at naboen merker noe.</p>
+        <p>Rørleggeren skal ikke inn i leilighetene for å legge stammen. Arbeidet skjer i gangen og i kjelleren, én oppgang om gangen.</p>
+        <p>Sameiet skal legge til rette, og det gjøres utenfor hver leilighet. Rørene inne i leiligheten er beboerens ansvar.</p>
+      </div>
+    </div>
+    <div class="to">
+      <div class="prose">
+        <p class="stor">Stammen står uten vann til den skal tas i bruk.</p>
+        <p>Den nye stammen kobles til ved hovedinntaket i kjelleren, men ventilen der står stengt. Du bruker de gamle rørene som før.</p>
+        <p>I kjelleren går de nye vannrørene åpent i taket eller på veggen, fram til vanninntaket. De bygges ikke inn. Det er tatt med i prisen.</p>
+        <p>Ventilen åpnes når sameiet tar stammen i bruk, eller når de gamle rørene ikke holder lenger. Da er alt klart, og omkoblingen går fort.</p>
+      </div>
+      <div class="fig flate">
+        <svg viewBox="0 0 400 260" role="img" aria-label="Hovedinntaket i kjelleren: det gamle røret har vann, den nye stammen er koblet til men stengt">
+          <rect x="30" y="170" width="110" height="50" rx="4" fill="var(--bg)" stroke="var(--fg)" stroke-width="3"/>
+          <text x="85" y="200" text-anchor="middle" font-size="15" fill="var(--fg)" font-weight="600">Hovedinntak</text>
+          <path d="M140 185 H230 V30" stroke="var(--old)" stroke-width="5" fill="none"/>
+          <path d="M140 205 H320 V30" stroke="var(--kv)" stroke-width="5" stroke-dasharray="9 6" fill="none"/>
+          <circle cx="180" cy="205" r="13" fill="var(--bg)" stroke="var(--fg)" stroke-width="3"/><line x1="180" y1="193" x2="180" y2="217" stroke="var(--fg)" stroke-width="3"/>
+          <g font-size="14" fill="var(--fg)"><text x="240" y="60">Gammelt rør</text><text x="240" y="78">med vann</text><text x="330" y="120">Ny</text><text x="330" y="138">stamme</text><text x="180" y="245" text-anchor="middle">Stengt ventil</text></g>
+        </svg>
+      </div>
+    </div>
+    <div class="blokk">
+      <h3 style="font-size:1.6rem">Slik kobles leiligheten din over</h3>
+      <ol class="steg" id="steg"></ol>
+      <ul class="legend">
+        <li><svg viewBox="0 0 30 10"><line x1="0" y1="5" x2="30" y2="5" stroke="var(--old)" stroke-width="3"/></svg>Gammelt kobberrør</li>
+        <li><svg viewBox="0 0 30 10"><line x1="0" y1="5" x2="30" y2="5" stroke="var(--kv)" stroke-width="3" stroke-dasharray="6 4"/></svg>Nytt rør, uten vann</li>
+        <li><svg viewBox="0 0 30 10"><line x1="0" y1="5" x2="30" y2="5" stroke="var(--kv)" stroke-width="3"/></svg>Nytt rør, med vann</li>
+      </ul>
+      <p class="prose">Inne i leiligheten kommer et rørskap. Der kobles rørene til bad, WC og kjøkken på. Pusser du opp badet, skiftes kobberrørene der og kobles rett i rørskapet. Styret lager en beskrivelse for rørleggere og håndverkere, så alle gjør klart på samme måte.</p>
+    </div>
+  </div></div>
+</section>
+
+<!-- VARMTVANN -->
+<section class="del" id="varmtvann" data-k="vann">
+  <div class="hode"><div class="w"><h2>Varmtvann: klart for felles anlegg</h2><p>Styret går for felles varmtvann. Derfor legges rør for kaldtvann, varmtvann og sirkulasjon nå, i den nye sjakten. Varmtvannsrørene står plugget til det felles anlegget kommer.</p></div></div>
+  <div class="kropp"><div class="w">
+    <div class="to">
+      <div class="fig flate">
+        <svg viewBox="0 0 360 200" role="img" aria-label="Tverrsnitt av sjakten med tre rør: kaldtvann, varmtvann og sirkulasjon">
+          <rect x="20" y="20" width="320" height="140" rx="6" fill="var(--soft)" stroke="var(--line)" stroke-width="2"/>
+          <circle cx="90" cy="90" r="34" fill="var(--kv)"/><circle cx="180" cy="90" r="34" fill="var(--vv)"/><circle cx="270" cy="90" r="26" fill="none" stroke="var(--vv)" stroke-width="7"/>
+          <g font-size="15" fill="var(--fg)" text-anchor="middle"><text x="90" y="188">Kaldtvann</text><text x="180" y="188">Varmtvann</text><text x="270" y="188">Sirkulasjon</text></g>
+        </svg>
+      </div>
+      <div class="prose">
+        <p class="stor">Det dyre er å åpne og bore. Selve rørene er billige.</p>
+        <p>Vi vet ikke hva strømprisen blir, eller hvilke krav som kommer. Ett felles anlegg i kjelleren gir sameiet et valg den dagen det trengs. De to ekstra rørene koster rundt 3 900 kr per seksjon. Lå de ikke klare, måtte hele jobben gjøres om igjen, og det blir like dyrt som første gang, med nye hull i gangene.</p>
+        <p>Mange av varmtvannsberederne i leilighetene er gamle. Flere står innebygd uten tilgang. Innen 10–15 år kommer spørsmålet trolig tilbake, enten fordi berederne må skiftes eller fordi det kommer nye krav.</p>
+      </div>
+    </div>
+    <div class="valg">
+      <article><h3>Dette gjøres nå</h3><ul><li>Kaldtvann, varmtvann og sirkulasjon legges i den nye sjakten.</li><li>Varmtvann og sirkulasjon står plugget inntil videre.</li><li>Du bruker din egen varmtvannsbereder som før.</li></ul></article>
+      <article><h3>Når det felles anlegget kommer</h3><ul><li>Felles beredere settes i kjelleren og kobles på rørene som ligger klare.</li><li>Sjaktene trenger ikke åpnes igjen.</li><li>Berederen i leiligheten kan fjernes, og plassen blir din.</li></ul></article>
+    </div>
+  </div></div>
+</section>
+
+<!-- AVLØP -->
+<section class="del" id="avlop" data-k="avl">
+  <div class="hode"><div class="w"><h2>Avløpet: nytt rør inni det gamle</h2><p>Avløpsrørene fornyes innenfra med strømpe. Ingen bad, vegger eller sjakter rives.</p></div></div>
+  <div class="kropp"><div class="w">
+    <ol class="strompe">
+      <li><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="var(--avl)"/><circle cx="60" cy="60" r="38" fill="var(--bg)"/><circle cx="60" cy="60" r="33" fill="none" stroke="var(--old)" stroke-width="9" stroke-dasharray="16 5 7 9 22 6"/></svg><h3>Gammelt rør</h3><p>Rust og belegg innvendig. Rørveggen blir tynnere.</p></li>
+      <li><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="var(--avl)"/><circle cx="60" cy="60" r="38" fill="var(--bg)"/></svg><h3>Renses</h3><p>Røret freses rent og filmes med kamera.</p></li>
+      <li><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="var(--avl)"/><circle cx="60" cy="60" r="38" fill="var(--bg)"/><circle cx="60" cy="60" r="31" fill="none" stroke="var(--strompe)" stroke-width="5" stroke-dasharray="10 6"/></svg><h3>Strømpe inn</h3><p>En myk strømpe med herdemasse trekkes inn fra toalett eller sluk.</p></li>
+      <li><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="var(--avl)"/><circle cx="60" cy="60" r="38" fill="var(--strompe)"/><circle cx="60" cy="60" r="31" fill="var(--bg)"/></svg><h3>Nytt rør</h3><p>Strømpen herder og blir et nytt, glatt rør. Filmes igjen.</p></li>
+    </ol>
+    <div class="tall4">
+      <div><strong>40–50 år</strong><span>forventet levetid for det nye røret</span></div>
+      <div><strong>Ingen riving</strong><span>av bad, vegger eller sjakter</span></div>
+      <div><strong>Toalett og sluk</strong><span>er alt rørleggeren trenger tilgang til hos deg</span></div>
+      <div><strong>Film før og etter</strong><span>så sameiet har dokumentasjon på hvert rør</span></div>
+    </div>
+    <div class="to topp">
+      <div class="prose">
+        <h3 style="font-size:1.5rem">Slik merker du det</h3>
+        <ul>
+          <li>Du får beskjed i god tid før det er din stamme.</li>
+          <li>Toalett og sluk kan ikke brukes mens strømpen legges og herder. Hvor lenge, får du vite når datoene er satt.</li>
+          <li>Rørleggeren trenger å komme inn til toalett og sluk. Både vegghengte og gulvstående toaletter går fint.</li>
+        </ul>
+      </div>
+      <div class="prose">
+        <h3 style="font-size:1.5rem">Unntak</h3>
+        <ul>
+          <li>Seksjon 16, 20 og 24 i Midtåsen 54 har nytt vann og avløp, og holdes utenfor.</li>
+          <li>Seksjon 27 i Midtåsen 57 har nytt avløp, og holdes utenfor rørfornyingen.</li>
+          <li>Der en hel sjakt likevel åpnes, som i 59 A, skiftes avløpsrøret i stedet.</li>
+        </ul>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- 59 A -->
+<section class="del" id="m59a" data-k="59">
+  <div class="hode"><div class="w"><h2>Midtåsen 59 A: eget prosjekt</h2><p>Beboerne i 59 A vil ikke ha rør i gangen. Derfor holdes oppgangen utenfor fellesprosjektet og planlegges for seg, sammen med beboerne.</p></div></div>
+  <div class="kropp"><div class="w">
+    <div class="to">
+      <div class="fig flate">
+        <svg viewBox="0 0 420 380" role="img" aria-label="I 59 A rives toalettrommene og sjakten på én side fra 1. til 3. etasje. Ny vannledning og nytt avløp legges, og hver leilighet får et nytt rørskap.">
+          <rect x="20" y="20" width="380" height="340" fill="var(--bg)" stroke="var(--wall)" stroke-width="3"/>
+          <g stroke="var(--wall)" stroke-width="3"><line x1="20" y1="105" x2="400" y2="105"/><line x1="20" y1="190" x2="400" y2="190"/><line x1="20" y1="275" x2="400" y2="275"/></g>
+          <g font-size="15" fill="var(--muted)"><text x="30" y="70">3. etg</text><text x="30" y="155">2. etg</text><text x="30" y="240">1. etg</text><text x="30" y="325">Kjeller</text></g>
+          <rect x="140" y="26" width="135" height="243" fill="var(--egen)" fill-opacity=".2" stroke="var(--egen)" stroke-width="3" stroke-dasharray="8 5"/>
+          <rect x="236" y="20" width="26" height="340" fill="var(--soft)" stroke="var(--line)"/>
+          <line x1="246" y1="350" x2="246" y2="30" stroke="var(--avl)" stroke-width="10"/>
+          <line x1="256" y1="350" x2="256" y2="30" stroke="var(--kv)" stroke-width="4"/>
+          <g fill="var(--bg)" stroke="var(--fg)" stroke-width="2"><rect x="182" y="72" width="22" height="26" rx="3"/><ellipse cx="193" cy="70" rx="15" ry="6"/><rect x="182" y="157" width="22" height="26" rx="3"/><ellipse cx="193" cy="155" rx="15" ry="6"/><rect x="182" y="242" width="22" height="26" rx="3"/><ellipse cx="193" cy="240" rx="15" ry="6"/></g>
+          <g stroke="var(--avl)" stroke-width="5"><line x1="204" y1="92" x2="241" y2="92"/><line x1="204" y1="177" x2="241" y2="177"/><line x1="204" y1="262" x2="241" y2="262"/></g>
+          <g fill="var(--bg)" stroke="var(--kv)" stroke-width="2.5"><rect x="208" y="36" width="22" height="20" rx="2"/><rect x="208" y="121" width="22" height="20" rx="2"/><rect x="208" y="206" width="22" height="20" rx="2"/></g>
+          <g stroke="var(--kv)" stroke-width="3"><line x1="230" y1="46" x2="256" y2="46"/><line x1="230" y1="131" x2="256" y2="131"/><line x1="230" y1="216" x2="256" y2="216"/></g>
+          <g font-size="15" fill="var(--fg)"><text x="282" y="62">Sjakten rives,</text><text x="282" y="80">avløp og vann</text><text x="282" y="98">skiftes</text><text x="282" y="140">Nytt rørskap</text><text x="282" y="158">i hver leilighet</text></g>
+          <line x1="232" y1="136" x2="278" y2="136" stroke="var(--fg)" stroke-width="1"/>
+        </svg>
+        <ul class="legend"><li><span class="sw" style="background:var(--egen)"></span>Toalettrom og sjakt som rives og bygges opp igjen</li><li><span class="sw" style="box-shadow:inset 0 0 0 2.5px var(--kv)"></span>Nytt rørskap</li></ul>
+      </div>
+      <div class="prose">
+        <p class="stor">Her rives hele kassen, én side om gangen. Det er en større jobb, og den planlegges for seg.</p>
+        <ul>
+          <li>Venstre og høyre side tas hver for seg, fra 1. til 3. etasje.</li>
+          <li>I en periode er det ikke toalett eller dusj i leilighetene på den siden.</li>
+          <li>En helt ny vannledning legges opp gjennom alle etasjene, og den tas i bruk med en gang.</li>
+          <li>Hver leilighet får et nytt rørskap, på WC-en eller der beboeren ønsker det.</li>
+          <li>Fra rørskapet kobles vannet til badet, WC-en og kjøkkenet. Der det trengs, legges nye rør fram.</li>
+          <li>Skal badet ikke pusses opp nå, kobles det til de rørene som finnes. Det gjøres slik at badet enkelt kan kobles rett i rørskapet senere.</li>
+          <li>Toalettrommet bygges opp igjen slik hver beboer ønsker, for eksempel med gulvstående eller vegghengt toalett.</li>
+        </ul>
+        <p>Planen lages sammen med beboerne i oppgangen: tidspunktet, rekkefølgen og hva hver enkelt vil ha når det er ferdig. Andre steder der noen ønsker en egen løsning, behandles på samme måte, utenfor fellesprosjektet.</p>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- FOR DEG -->
+<section class="del" id="deg" data-k="ink">
+  <div class="hode"><div class="w"><h2>Hvis du venter, pusser opp eller får et brudd</h2><p>Seks vanlige situasjoner, og hva som skjer i hver av dem.</p></div></div>
+  <div class="kropp"><div class="w">
+    <div class="sit" id="sit"></div>
+  </div></div>
+</section>
+
+<!-- KOSTNAD -->
+<section class="del" id="kostnad" data-k="lys">
+  <div class="hode"><div class="w"><h2>Dette koster det</h2><p>Anslag per seksjon, inkludert mva., fra prosjektbeskrivelsen i mars 2026. Endelige priser kommer når tilbudene er hentet inn.</p></div></div>
+  <div class="kropp"><div class="w">
+    <div class="varsel">
+      <h3>Prisene stiger 1. januar 2027</h3>
+      <p>Leverandørene har varslet prisøkning på materialer fra 1. januar. Samme dag justeres prisindeksen. Beløpene under er fra mars 2026 og blir derfor høyere. Nye tall kommer når tilbudene er inne.</p>
+      
+    </div>
+    <div class="stolper">
+      <div class="stolpe"><div class="t"><span>Fellesdel per seksjon</span><span class="sum">ca. 73 370 kr</span></div>
+        <div class="bar" role="img" aria-label="Avløp 50 000, vannstamme 13 800, reserve 9 570 kroner"><span class="b-avl" style="width:68.15%"></span><span class="b-kv" style="width:18.81%"></span><span class="b-res" style="width:13.04%"></span></div></div>
+      <ul class="legend"><li><span class="sw b-avl"></span>Avløp, rørfornying 50 000 kr</li><li><span class="sw b-kv"></span>Vannstamme med tre rør 13 800 kr</li><li><span class="sw b-res"></span>Reserve til uforutsett 9 570 kr</li></ul>
+    </div>
+    <div class="to topp">
+      <div class="tbl"><table>
+        <thead><tr><th>Dette betaler du selv, bare når du velger det</th><th class="num">Anslag</th></tr></thead>
+        <tbody>
+          <tr><td>Kobling fra rørskapet i gangen til leiligheten, har rørskap fra før</td><td class="num">21 250 kr</td></tr>
+          <tr><td>Kobling fra rørskapet i gangen til leiligheten, med nytt rørskap</td><td class="num">33 750 kr</td></tr>
+          <tr><td>Oppussing av bad eller toalettrom</td><td class="num">etter tilbud</td></tr>
+        </tbody></table></div>
+      <div class="prose">
+        <p>Fellesdelen betaler alle seksjoner i fellesprosjektet likt.</p>
+        <p>Ingen arbeid inne i leiligheten skjer uten at du har sagt ja skriftlig og vet prisen. <a href="#pris">Be om pris her</a>.</p>
+        <p class="small">59 A er ikke med i tallene. Oppgangen får egen kalkyle i sitt eget prosjekt.</p>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- PLAN -->
+<section class="del" id="plan" data-k="ink">
+  <div class="hode"><div class="w"><h2>Tidsplan 2027–2029</h2><p>Arbeidet starter i februar 2027. Ingen oppgang blir planlagt eller startet før beboerne der er informert.</p></div></div>
+  <div class="kropp"><div class="w">
+    <div class="prose">
+      <p class="stor">Hver oppgang følges opp for seg.</p>
+      <p>Under befaringen så vi at behovene og ønskene er litt ulike fra oppgang til oppgang. Derfor starter vi verken planleggingen eller arbeidet i en oppgang før beboerne der er informert. Det skjer i egne møter og varsler. Denne siden er generell og gjelder hele prosjektet.</p>
+    </div>
+    <div class="gantt">
+      <div class="akse" aria-hidden="true"><span class="aar">2027</span><span>K2</span><span>K3</span><span>K4</span><span class="aar">2028</span><span>K2</span><span>K3</span><span>K4</span><span class="aar">2029</span><span>K2</span><span>K3</span><span>K4</span></div>
+      <div class="rad"><h3>Rør i sjaktene, fra februar 2027</h3><div class="spor"><i class="kv" style="left:2.78%;width:25%"></i></div><p>Oppgang for oppgang, med rørskap i gangene. Hver oppgang blir informert før noe planlegges der.</p></div>
+      <div class="rad"><h3>Avløp, rørfornying</h3><div class="spor"><i class="avl" style="left:33.33%;width:33.33%"></i></div><p>Stamme for stamme gjennom 2028.</p></div>
+      <div class="rad"><h3>Kobling til ny stamme</h3><div class="spor"><i class="lys" style="left:33.33%;width:66.67%"></i></div><p>Når du pusser opp, når du ber om det, eller når det gamle røret gir seg.</p></div>
+      <div class="rad"><h3>Midtåsen 59 A</h3><div class="spor"><em>Planlegges sammen med beboerne</em></div><p>Eget prosjekt, utenfor fellesprosjektet.</p></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- REGLER -->
+<section class="del" id="regler" data-k="ink">
+  <div class="hode"><div class="w"><h2>Likt for alle</h2><p>Dette gjelder for alle.</p></div></div>
+  <div class="kropp"><div class="w">
+    <ol class="regler">
+      <li><p>Ingen må rive et bad for at sameiet skal få nye rør.</p></li>
+      <li><p>Alle i fellesprosjektet betaler den samme fellesdelen.</p></li>
+      <li><p>Arbeid inne i leiligheten betaler du selv, og bare når du har sagt ja skriftlig.</p></li>
+      <li><p>Den som allerede har skiftet rør, betaler ikke for det samme én gang til.</p></li>
+      <li><p>Alle som pusser opp, følger samme beskrivelse fra styret.</p></li>
+    </ol>
+    <div class="prose">
+      <h3 style="font-size:1.6rem">Når du pusser opp bad eller toalett</h3>
+      <p>Så ingen oppussing gjør det vanskeligere for naboen eller for sameiet, gjelder dette:</p>
+      <ul>
+        <li>Si fra til styret skriftlig minst fire uker før arbeidet starter.</li>
+        <li>Bruk et godkjent firma med dokumentert kompetanse på våtrom.</li>
+        <li>Sett inn rørskap etter sameiets beskrivelse, og gjør klart for kobling til de nye stammene.</li>
+        <li>Gi sameiet tilgang når felles rør skal kontrolleres eller skiftes.</li>
+        <li>Send dokumentasjonen til styret innen 30 dager etter at arbeidet er ferdig.</li>
+      </ul>
+    </div>
+  </div></div>
+</section>
+
+<!-- SPØRSMÅL -->
+<section class="del" id="sporsmal" data-k="lys">
+  <div class="hode"><div class="w"><h2>Det beboerne har spurt om</h2></div></div>
+  <div class="kropp"><div class="w">
+    <dl class="faq">
+      <div><dt>Hvorfor ikke vente til noe ryker?</dt><dd>Da må vi gjøre alt i hast, ofte med vannskade i flere etasjer og forsikringssak på toppen. Med stammen på plass er et brudd en kort jobb.</dd></div>
+      <div><dt>Hvorfor står den nye stammen uten vann?</dt><dd>Fordi de gamle rørene virker i dag. Vi bytter når det trengs, eller når sameiet bestemmer det. Da er alt klart.</dd></div>
+      <div><dt>Må jeg sette inn rørskap i leiligheten nå?</dt><dd>Nei. Det er ikke krav i dag, fordi vannrørene ikke lekker. Sameiet legger til rette ute i oppgangen. Rørene inne hos deg er ditt ansvar, og du kobler deg på når du pusser opp eller hvis det lekker.</dd></div>
+      <div><dt>Jeg har nytt bad. Må jeg gjøre noe?</dt><dd>Nei. Du kan vente. Den dagen du vil koble deg over, legges et rør fra rørskapet i gangen og inn til deg.</dd></div>
+      <div><dt>Hva skjer hvis røret mitt ryker før jeg er koblet over?</dt><dd>Rørleggeren legger rør fra rørskapet i gangen og inn til deg, og kobler deg over på den nye stammen.</dd></div>
+      <div><dt>Hvorfor legges varmtvannsrør allerede nå?</dt><dd>Styret går for felles varmtvann. Vi vet ikke hva strømprisen blir eller hvilke krav som kommer. Rørene koster lite når sjakten likevel er åpen, og mye hvis den må åpnes en gang til.</dd></div>
+      <div><dt>Hvorfor får 59 A en annen løsning?</dt><dd>Beboerne der ville ikke ha rør i gangen. Løsningen deres er større, og den planlegges side for side sammen med dem som bor der.</dd></div>
+      <div><dt>Hvorfor har dere ikke vært hos alle?</dt><dd>40 av 48 leiligheter er befart, og det gir et klart bilde. Vannet legges i gangene. De siste åtte besøker vi når noe skal gjøres hos dem.</dd></div>
+      <div><dt>Hvordan blir det i kjelleren?</dt><dd>Vannrørene går åpent i taket eller på veggen fram til vanninntaket. Det er tatt med i prisen, og rørene er lette å komme til senere.</dd></div>
+      <div><dt>Når skjer det i min oppgang?</dt><dd>Arbeidet starter i februar 2027, én oppgang om gangen. Oppgangen din blir informert for seg før noe planlegges eller starter der, fordi behovene er litt ulike fra oppgang til oppgang.</dd></div>
+    </dl>
+    <div class="kontakt">
+      <div><strong>Bjørn Eieland</strong><span>Styreleder</span><span class="sel">907 98 320</span><span class="sel">bjorn.eieland@outlook.com</span></div>
+      <div><strong>Morten Hofstad</strong><span>Rådgiver, Byggeveiledning AS</span><span class="sel">980 55 052</span><span class="sel">morten@byggeveiledning.no</span></div>
+    </div>
+  </div></div>
+</section>
+
+<footer><div class="w">Øvre Ljan Boligsameie III. Utarbeidet av Byggeveiledning AS på oppdrag fra styret. Kart fra Kartverket.</div></footer>
+
+<script>
+const S=[
+[1,"52B",1,"venstre","Slåtten"],[2,"52B",1,"høyre","Arff Gulseth"],[3,"52A",1,"venstre","Eck"],[4,"52A",1,"høyre","Skaug"],
+[5,"52B",2,"venstre","Netskar/Øygaard"],[6,"52B",2,"høyre","Østmo"],[7,"52A",2,"venstre","Wentzel/Haug"],[8,"52A",2,"høyre","Heidardottir/Birnir"],
+[9,"52B",3,"venstre","Salamonsen/Ingemann-Petersen"],[10,"52B",3,"høyre","Aaserud"],[11,"52A",3,"venstre","Schøyen"],[12,"52A",3,"høyre","Bruserud/Gisnås"],
+[13,"54B",1,"venstre","Imset"],[14,"54B",1,"høyre","Øiulfstad/Haga"],[15,"54A",1,"venstre","Bruun-Lie"],[16,"54A",1,"høyre","Larsen/Ekhougen","Nytt vann og avløp fra før"],
+[17,"54B",2,"venstre","Taraldsen"],[18,"54B",2,"høyre","Ulleberg"],[19,"54A",2,"venstre","de Vries/Brandth"],[20,"54A",2,"høyre","Tønder Jakobsen/Mjøs","Nytt vann og avløp fra før"],
+[21,"54B",3,"venstre","Fleischer/Roos"],[22,"54B",3,"høyre","Gjermundsen"],[23,"54A",3,"venstre","Haakonsen"],[24,"54A",3,"høyre","Rein/Monsen","Nytt vann og avløp fra før"],
+[25,"57B",1,"venstre","Jacobsen/Julsrud"],[26,"57B",1,"høyre","Torp"],[27,"57A",1,"venstre","Heiersted/Solberg","Nytt avløp fra før"],[28,"57A",1,"høyre","Heidemann"],
+[29,"57B",2,"venstre","Skånland Eliassen"],[30,"57B",2,"høyre","Teksum"],[31,"57A",2,"venstre","Lorentzen/Buen"],[32,"57A",2,"høyre","Aarnes"],
+[33,"57B",3,"venstre","Myrmel"],[34,"57B",3,"høyre","Magnussen"],[35,"57A",3,"venstre","Glans"],[36,"57A",3,"høyre","Birkenes/Dancke"],
+[37,"59B",1,"venstre","Refsnes"],[38,"59B",1,"høyre","Kulsrud"],[39,"59A",1,"venstre","Sørum"],[40,"59A",1,"høyre","Klafstad"],
+[41,"59B",2,"venstre","Eriksen"],[42,"59B",2,"høyre","Haave"],[43,"59A",2,"venstre","Ramnæs"],[44,"59A",2,"høyre","Nordli"],
+[45,"59B",3,"venstre","Midgaard"],[46,"59B",3,"høyre","Torvund"],[47,"59A",3,"venstre","Børresen"],[48,"59A",3,"høyre","Råberg"]
+];
+const IKKE=[4,6,7,10,11,13,30,43];
+const EGEN="59A";
+const POLY={"57A":"190,111.4 225.2,106.2 234.6,170.55 199.1,175.75","57B":"199.1,175.75 234.6,170.55 244,234.9 208.2,240.1",
+ "59B":"130.5,246.8 166.1,241.6 175.4,306.2 139.7,311.4","59A":"139.7,311.4 175.4,306.2 184.7,370.8 148.9,376",
+ "52A":"371,244.6 406.2,241.6 412.15,306.55 376.3,309.75","52B":"376.3,309.75 412.15,306.55 418.1,371.5 381.6,374.9",
+ "54A":"120.2,465.1 157.7,456.5 166.95,520.9 129.05,526.5","54B":"129.05,526.5 166.95,520.9 176.2,585.3 137.9,587.9"};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const navn=o=>`Midtåsen ${o.slice(0,2)} ${o.slice(2)}`;
+
+/* polygoner */
+const poly=(o,interaktiv)=>`<polygon class="opp${o===EGEN?" egen":""}" data-o="${o}" points="${POLY[o]}"${interaktiv?` tabindex="0" role="button" aria-label="${navn(o)}"`:""}/>`;
+document.getElementById("kart-opp").innerHTML=Object.keys(POLY).map(o=>poly(o,true)).join("");
+
+/* befaring */
+document.getElementById("befaring").innerHTML=["52","54","57","59"].map(b=>`<div class="bblokk"><h3>Midtåsen ${b}</h3><div class="oppg">`+
+  ["A","B"].map(o=>{const r=S.filter(x=>x[1]===b+o);let c="";for(const e of [3,2,1])for(const s of ["venstre","høyre"]){const x=r.find(y=>y[2]===e&&y[3]===s);c+=`<i class="${IKKE.includes(x[0])?"ikke":""}" title="Seksjon ${x[0]}"></i>`}
+  return `<div><div class="ruter">${c}</div><span>${o}</span></div>`}).join("")+`</div></div>`).join("");
+
+/* steg */
+function tegn(o){
+  const k=v=>v?"none":"7 5";
+  return `<rect width="300" height="190" fill="var(--bg)"/><rect x="118" y="10" width="8" height="170" fill="var(--wall)"/>
+  <text x="54" y="26" font-size="14" fill="var(--muted)">Gang</text><text x="140" y="26" font-size="14" fill="var(--muted)">Leilighet</text>
+  <rect x="16" y="10" width="24" height="170" fill="var(--soft)" stroke="var(--line)"/>
+  <line x1="28" y1="180" x2="28" y2="12" stroke="var(--kv)" stroke-width="4" stroke-dasharray="${k(o.vann)}"/>
+  <line x1="28" y1="95" x2="56" y2="95" stroke="var(--kv)" stroke-width="3" stroke-dasharray="${k(o.vann)}"/>
+  <rect x="56" y="78" width="48" height="34" rx="2" fill="var(--bg)" stroke="var(--fg)" stroke-width="2"/>
+  <text x="80" y="132" font-size="13" fill="var(--fg)" text-anchor="middle">Rørskap</text>
+  <line x1="222" y1="180" x2="222" y2="${o.stengt?150:95}" stroke="var(--old)" stroke-width="3"/>
+  ${o.stengt?`<path d="M214 142 l16 16 M230 142 l-16 16" stroke="var(--fg)" stroke-width="2.5"/>`:""}
+  <line x1="222" y1="95" x2="262" y2="95" stroke="${o.stengt?"var(--kv)":"var(--old)"}" stroke-width="3"/>
+  <rect x="262" y="76" width="26" height="38" rx="3" fill="var(--bg)" stroke="var(--fg)" stroke-width="2"/>
+  <text x="292" y="132" font-size="13" fill="var(--fg)" text-anchor="end">Kran</text>
+  <text x="230" y="176" font-size="13" fill="var(--old)">Kobber</text>
+  ${o.ror?`<line x1="104" y1="95" x2="205" y2="95" stroke="var(--kv)" stroke-width="3" stroke-dasharray="${k(o.vann)}"/>
+   <circle cx="214" cy="95" r="10" fill="var(--bg)" stroke="var(--fg)" stroke-width="2"/>
+   <line x1="${o.vann?205:214}" y1="${o.vann?95:86}" x2="${o.vann?223:214}" y2="${o.vann?95:104}" stroke="var(--fg)" stroke-width="2.5"/>
+   <text x="190" y="68" font-size="13" fill="var(--fg)" text-anchor="middle">Stoppekran</text>`:""}`;
+}
+const STEG=[
+ [{vann:false,ror:false,stengt:false},"I dag","Stammen og rørskapet står klare i gangen, uten vann. Du bruker det gamle kobberrøret som før."],
+ [{vann:false,ror:true,stengt:false},"Når du pusser opp","Rørleggeren legger et føringsrør fra leiligheten ut til rørskapet i gangen, med en stoppekran. Vannet kommer fortsatt fra kobberrøret."],
+ [{vann:true,ror:true,stengt:true},"Vri over","Når stammen får vann, vris stoppekranen over og kobberrøret stenges. Ryker det gamle røret før du har gjort klart, kobler rørleggeren deg over da."]
+];
+document.getElementById("steg").innerHTML=STEG.map((s,i)=>`<li><svg viewBox="0 0 300 190" role="img" aria-label="${s[1]}">${tegn(s[0])}</svg><h3><span class="nr">${i+1}</span>${s[1]}</h3><p>${s[2]}</p></li>`).join("");
+
+/* situasjoner */
+const SIT=[
+ ["v","Jeg venter","Ingenting inne hos deg. Stammen legges i gangen og sjakten.","Ingenting. Du betaler fellesdelen som alle andre.","Ryker det gamle røret, står den nye stammen rett utenfor døren."],
+ ["g","Jeg skal pusse opp","Si fra til styret minst fire uker før du starter.","Rørleggeren din følger beskrivelsen: rørskap og føringsrør ut til rørskapet i gangen.","Badet er klart. Du kobles over med en gang stammen får vann."],
+ ["v","Jeg vil koble på nå","Be om pris i skjemaet på denne siden, så får du en befaring og en pris.","Kobling til rørskapet i gangen koster ca. 21 250 kr med rørskap fra før, og ca. 33 750 kr med nytt.","Du er klar, og kobles over med en gang stammen får vann."],
+ ["r","Røret mitt ryker","Ring rørlegger, som før.","Rørleggeren legger rør fra rørskapet i gangen inn til deg og kobler deg over.","Jobben blir kortere, fordi den nye stammen allerede står klar."],
+ ["e","Jeg bor i 59 A","Ingenting nå. Oppgangen holdes utenfor fellesprosjektet.","Planen lages sammen med dere som bor i oppgangen.","En plan for sjakten, toalettrommet og tidspunktet, laget sammen med deg."],
+ ["","Vi har skiftet rør fra før","Seksjon 16, 20 og 24 i Midtåsen 54 og avløpet i seksjon 27 i Midtåsen 57 holdes utenfor.","Ingenting.","Du betaler ikke for det samme én gang til. Varmtvann behandles likt for alle."]
+];
+document.getElementById("sit").innerHTML=SIT.map(s=>`<article class="${s[0]}"><h3>${s[1]}</h3><dl><div><dt>Hva skjer hos deg</dt><dd>${s[2]}</dd></div><div><dt>Hva du gjør</dt><dd>${s[3]}</dd></div><div><dt>Hva du får</dt><dd>${s[4]}</dd></div></dl></article>`).join("");
+
+/* kart */
+function tab(list){
+  return `<div class="tbl"><table><thead><tr><th>Seksjon</th><th>Etasje</th><th>Navn</th></tr></thead><tbody>`+
+    list.map(x=>`<tr><td>${x[0]}</td><td>${x[2]}. etg ${x[3]}</td><td>${esc(x[4])}${x[5]?`<br><span class="merk">${x[5]}</span>`:""}</td></tr>`).join("")+`</tbody></table></div>`;
+}
+const rader=o=>S.filter(r=>r[1]===o).sort((a,b)=>b[2]-a[2]||(a[3]<b[3]?1:-1));
+const omtale=o=>o===EGEN?"Eget prosjekt som planlegges sammen med beboerne. Holdes utenfor fellesprosjektet.":"Fellesprosjektet: vannstamme i søppelsjakten med rørskap i gangen, og rørfornying av avløpet.";
+const OPPER=["52A","52B","54A","54B","57A","57B","59A","59B"];
+let valgtOpp=null;
+document.getElementById("oppknapper").innerHTML=OPPER.map(o=>`<button type="button" data-velg="${o}" aria-pressed="false">${o.slice(0,2)} ${o.slice(2)}</button>`).join("");
+function velgOpp(o,flytt){
+  valgtOpp=o;
+  document.querySelectorAll("#kart [data-o]").forEach(el=>el.setAttribute("aria-pressed",el.dataset.o===o?"true":"false"));
+  document.querySelectorAll("[data-velg]").forEach(el=>el.setAttribute("aria-pressed",el.dataset.velg===o?"true":"false"));
+  const t=document.getElementById("trinn2");t.hidden=false;
+  document.getElementById("leilknapper").innerHTML=rader(o).map(r=>`<button type="button" data-sek="${r[0]}" aria-pressed="false"><b>${r[2]}. etg ${r[3]}</b><span>Seksjon ${r[0]}, ${esc(r[4])}</span></button>`).join("");
+  document.getElementById("svar").innerHTML=`<p class="tom">Velg leiligheten din over.</p>`;
+  if(flytt)t.scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
+}
+const FELLES=[["#pris","Be om pris på bad, WC eller rørskap"],["#vann","Les om vannet"],["#kostnad","Se kostnadene"]];
+function svar(r){
+  const [n,o,e,s,nv]=r;let type="",rad,lenker=FELLES;
+  if(o===EGEN){type="e";lenker=[["#m59a","Les om 59 A"],["#pris","Be om pris"]];rad=[
+    ["Hva skjer hos deg","Oppgangen din får et eget prosjekt, utenfor fellesprosjektet. Toalettrommet og sjakten på din side rives og bygges opp igjen. Du får ny vannledning, nytt avløp og et nytt rørskap i leiligheten."],
+    ["Må du gjøre noe nå?","Nei. Planen for 59 A lages sammen med dere som bor der, også hvordan toalettrommet ditt skal bli."],
+    ["Hva koster det?","Det får en egen kalkyle i prosjektet for 59 A. Tallene for fellesprosjektet gjelder ikke deg."],
+    ["Når?","Tidspunktet avtales med beboerne i 59 A. I en periode blir det ikke toalett eller dusj på din side. Det får du vite i god tid."]];}
+  else if([16,20,24].includes(n)){type="g";lenker=[["#pris","Be om pris på bad eller WC"],["#plan","Se tidsplanen"]];rad=[
+    ["Hva skjer hos deg","Du har nytt vann og avløp fra før. Derfor holdes seksjonen din utenfor."],
+    ["Må du gjøre noe nå?","Nei."],
+    ["Hva koster det?","Du betaler ikke for vann og avløp én gang til."],
+    ["Når?","Arbeidet i sjaktene starter i februar 2027. Ingenting planlegges eller starter i oppgangen din før dere er informert."]];}
+  else{type="";rad=[
+    ["Hva skjer hos deg",n===27
+      ?`Du har nytt avløp fra før, så avløpet ditt holdes utenfor. Vannet får du som alle andre: et rørskap i gangen i ${e}. etasje, med en stengt ventil til deg.`
+      :`Det kommer et rørskap i gangen i ${e}. etasje, ved den gamle søppelluken, med en stengt ventil til deg. Avløpet ditt fornyes innenfra. Rørleggeren trenger å komme til toalett og sluk, og i en kort periode kan de ikke brukes.`],
+    ["Må du gjøre noe nå?","Nei. Det er ikke krav om å gjøre noe inne hos deg nå, for vannrørene lekker ikke i dag. Sameiet legger stammen klar i gangen. Rørene inne i leiligheten er ditt ansvar, så ta koblingen med i planene når du skal pusse opp kjøkken, WC eller bad."],
+    ["Hva koster det?",n===27
+      ?"Du betaler fellesdelen for vann, men ikke for avløp. Beløpet ditt regnes ut når tilbudene er inne. Kobling inn til deg betaler du selv, og bare når du velger det."
+      :"Fellesdelen er ca. 73 370 kr. Tallene er fra mars 2026 og blir høyere, fordi materialer og prisindeks går opp 1. januar 2027. Kobling inn til deg betaler du selv, og bare når du velger det."],
+    ["Når?",n===27?"Arbeidet i sjaktene starter i februar 2027. Ingenting planlegges eller starter i oppgangen din før dere er informert.":"Arbeidet i sjaktene starter i februar 2027, og avløpet fornyes i 2028. Ingenting planlegges eller starter i oppgangen din før dere er informert."]];}
+  if(IKKE.includes(n))rad.push(["Befaringen","Vi har ikke vært hos deg ennå. Det trengs ikke nå, fordi arbeidet skjer i gangen. Vi kommer når noe skal gjøres hos deg."]);
+  return `<article class="svarkort ${type}"><div><h3>Seksjon ${n}, ${navn(o)}</h3><p>${e}. etasje ${s}, ${esc(nv)}</p></div><dl>${rad.map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join("")}</dl><p class="lenker">${lenker.map(l=>`<a href="${l[0]}">${l[1]}</a>`).join("")}</p></article>`;
+}
+function velgSek(n){
+  document.getElementById("p-sek").value=String(n);
+  document.querySelectorAll("[data-sek]").forEach(el=>el.setAttribute("aria-pressed",+el.dataset.sek===n?"true":"false"));
+  const el=document.getElementById("svar");el.innerHTML=svar(S.find(r=>r[0]===n));
+  el.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
+}
+document.getElementById("din").addEventListener("click",e=>{
+  const b=e.target.closest("[data-velg]");if(b)return velgOpp(b.dataset.velg,true);
+  const k=e.target.closest("[data-sek]");if(k)return velgSek(+k.dataset.sek);
+  const p=e.target.closest("#kart [data-o]");if(p)velgOpp(p.dataset.o,true);
+});
+document.querySelectorAll("#kart [data-o]").forEach(el=>el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();velgOpp(el.dataset.o,true)}}));
+document.getElementById("alle-oppganger").innerHTML=Object.keys(POLY).sort().map(o=>`<div><h3>${navn(o)}</h3><p class="small">${omtale(o)}</p>${tab(rader(o))}</div>`).join("");
+
+/* be om pris */
+const pSek=document.getElementById("p-sek");
+pSek.insertAdjacentHTML("beforeend",[...S].sort((a,b)=>a[0]-b[0]).map(r=>`<option value="${r[0]}">Seksjon ${r[0]}, ${r[1].slice(0,2)} ${r[1].slice(2)}, ${r[2]}. etg ${r[3]}, ${esc(r[4])}</option>`).join(""));
+document.getElementById("prisform").addEventListener("submit",e=>{
+  e.preventDefault();
+  const feil=document.getElementById("p-feil");
+  const r=S.find(x=>x[0]===+pSek.value);
+  const hva=[...document.querySelectorAll('#prisform input[name="hva"]:checked')].map(x=>x.value);
+  const msg=!r?"Velg leiligheten din.":!hva.length?"Kryss av for minst én ting du vil ha pris på.":"";
+  feil.textContent=msg;feil.hidden=!msg;
+  if(msg){(!r?pSek:document.querySelector('#prisform input[name="hva"]')).focus();return}
+  const tlf=document.getElementById("p-tlf").value.trim(),kom=document.getElementById("p-kom").value.trim();
+  const emne=`Prisforespørsel, seksjon ${r[0]}, ${navn(r[1])}`;
+  const tekst=[`Seksjon ${r[0]}, ${navn(r[1])}, ${r[2]}. etasje ${r[3]}`,`Navn: ${r[4]}`,tlf?`Telefon: ${tlf}`:"","","Jeg vil ha pris på:",...hva.map(x=>"- "+x),kom?"\n"+kom:""].filter((x,i,a)=>x!==""||a[i-1]!=="").join("\n");
+  location.href=`mailto:morten@byggeveiledning.no?cc=bjorn.eieland@outlook.com&subject=${encodeURIComponent(emne)}&body=${encodeURIComponent(tekst)}`;
+});
+
+/* aktiv fane */
+const lenker=[...document.querySelectorAll("#faneliste a")];
+const mal=lenker.map(a=>document.querySelector(a.getAttribute("href")));
+function aktiv(){
+  const y=window.scrollY+120;let i=-1;
+  mal.forEach((m,j)=>{if(m&&m.offsetTop<=y)i=j});
+  lenker.forEach((a,j)=>a.setAttribute("aria-current",j===i?"true":"false"));
+  if(i>=0){const a=lenker[i],ul=a.closest("ul");const l=a.offsetLeft-ul.offsetLeft;if(l<ul.scrollLeft||l+a.offsetWidth>ul.scrollLeft+ul.clientWidth)ul.scrollTo({left:l-16})}
+}
+let t=null;window.addEventListener("scroll",()=>{if(t)return;t=requestAnimationFrame(()=>{aktiv();t=null})},{passive:true});
+aktiv();
+</script>
