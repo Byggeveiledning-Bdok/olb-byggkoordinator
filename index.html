@@ -8,9 +8,9 @@
 /* Hjemmeside som blas nedover. Hver del har sin farge: vann blå, avløp grønn, 59 A oker, resten blekk. Samme side skrives ut som brosjyre. */
 :root{
   --bg:#ffffff; --fg:#16252a; --muted:#4a585d; --line:#d5dde0; --soft:#f1f4f5; --wall:#c9d2d5;
-  --kv:#1c5788; --vv:#b03a2e; --old:#9a6332; --avl:#5d6b70; --strompe:#2f8a6a; --egen:#b07a10;
-  --k-ink:#16252a; --k-vann:#1c5788; --k-avl:#2a6f56; --k-59:#8a5700; --k-txt:#ffffff;
-  --t-vann:#e9f1f9; --t-avl:#e7f3ee; --t-59:#f8f0e1; --t-ink:#f1f4f5;
+  --kv:#1c5788; --vv:#b03a2e; --old:#9a6332; --avl:#5d6b70; --strompe:#2f8a6a; --egen:#1c5788;
+  --k-ink:#16252a; --k-vann:#1c5788; --k-avl:#2a6f56; --k-59:#16252a; --k-txt:#ffffff;
+  --t-vann:#e9f1f9; --t-avl:#e7f3ee; --t-59:#f1f4f5; --t-ink:#f1f4f5;
   --g1:#2f8a6a; --g2:#7fbf9f; --g3:#d6a63a; --g4:#b03a2e; --g5:#9aa6aa;
   --accent:#1c5788; --map-filter:none;
   --f-head:"Archivo","Helvetica Neue",Arial,sans-serif;
@@ -20,16 +20,16 @@
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#101a1d; --fg:#e8eef0; --muted:#a9b6ba; --line:#2c3b40; --soft:#172327; --wall:#3a4a50;
-  --kv:#7fb3e0; --vv:#ec8577; --old:#d29a62; --avl:#9aa8ad; --strompe:#5cc59d; --egen:#e3b25c;
-  --k-ink:#22343a; --k-vann:#1d4f7a; --k-avl:#205a46; --k-59:#7a4d00;
-  --t-vann:#13263a; --t-avl:#12281e; --t-59:#29200f; --t-ink:#152125;
+  --kv:#7fb3e0; --vv:#ec8577; --old:#d29a62; --avl:#9aa8ad; --strompe:#5cc59d; --egen:#7fb3e0;
+  --k-ink:#22343a; --k-vann:#1d4f7a; --k-avl:#205a46; --k-59:#22343a;
+  --t-vann:#13263a; --t-avl:#12281e; --t-59:#152125; --t-ink:#152125;
   --g1:#5cc59d; --g2:#2f7a5c; --g3:#d6a63a; --g4:#e0705f; --g5:#6c7a7f;
   --accent:#7fb3e0; --map-filter:invert(.9) hue-rotate(180deg); color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#101a1d; --fg:#e8eef0; --muted:#a9b6ba; --line:#2c3b40; --soft:#172327; --wall:#3a4a50;
-  --kv:#7fb3e0; --vv:#ec8577; --old:#d29a62; --avl:#9aa8ad; --strompe:#5cc59d; --egen:#e3b25c;
-  --k-ink:#22343a; --k-vann:#1d4f7a; --k-avl:#205a46; --k-59:#7a4d00;
-  --t-vann:#13263a; --t-avl:#12281e; --t-59:#29200f; --t-ink:#152125;
+  --kv:#7fb3e0; --vv:#ec8577; --old:#d29a62; --avl:#9aa8ad; --strompe:#5cc59d; --egen:#7fb3e0;
+  --k-ink:#22343a; --k-vann:#1d4f7a; --k-avl:#205a46; --k-59:#22343a;
+  --t-vann:#13263a; --t-avl:#12281e; --t-59:#152125; --t-ink:#152125;
   --g1:#5cc59d; --g2:#2f7a5c; --g3:#d6a63a; --g4:#e0705f; --g5:#6c7a7f;
   --accent:#7fb3e0; --map-filter:invert(.9) hue-rotate(180deg); color-scheme:dark}
 [hidden]{display:none!important}
@@ -383,7 +383,7 @@ footer{padding-block:var(--s5);color:var(--muted);font-size:.9rem}
           </svg>
           <span class="kilde">Kart: © Kartverket</span>
         </div>
-        <ul class="legend"><li><span class="sw" style="background:var(--kv)"></span>Fellesprosjektet</li><li><span class="sw" style="background:var(--egen)"></span>Eget prosjekt</li></ul>
+        
       </div>
     </div>
     <div class="alle-oppganger" id="alle-oppganger"></div>
@@ -472,17 +472,6 @@ footer{padding-block:var(--s5);color:var(--muted);font-size:.9rem}
         <div><h3>Når vi planlegger</h3><ul><li>Sameiet velger tidspunktet.</li><li>Prisen er kjent før arbeidet starter.</li><li>Arbeidet skjer i gangene, ikke i badene.</li><li>Alle får beskjed i god tid.</li></ul></div>
         <div class="akutt"><h3>Når noe ryker</h3><ul><li>Vann renner gjennom flere etasjer.</li><li>Bad og tak hos naboene under må repareres.</li><li>Forsikringssak og egenandeler.</li><li>Sameiet må ta raske beslutninger under press.</li></ul></div>
       </div>
-    </div>
-    <div class="blokk">
-      <div class="to topp">
-        <div class="prose">
-          <h3 style="font-size:1.6rem">Vi har vært hjemme hos dere</h3>
-          <p>I juni 2026 gikk vi gjennom alle fire blokkene, én dag per blokk. 40 av 48 leiligheter ble befart og fotografert. Vi så på bad, sjakter, rørskap og varmtvannsberedere.</p>
-          <p>Det er nok til å planlegge. Vi vet hvordan sjaktene og rørene ligger. Vannet skal legges i gangene, så vi trenger ikke inn i hver leilighet nå. De siste åtte tar vi den dagen noe skal gjøres hos dem.</p>
-        </div>
-        <div class="befaring" id="befaring" aria-label="Befarte leiligheter per oppgang, 3. etasje øverst"></div>
-      </div>
-      <ul class="legend"><li><span class="sw" style="background:var(--fg)"></span>Befart</li><li><span class="sw" style="box-shadow:inset 0 0 0 2px var(--muted)"></span>Ikke befart ennå</li></ul>
     </div>
     <div class="blokk">
       <div class="prose">
@@ -680,7 +669,7 @@ footer{padding-block:var(--s5);color:var(--muted);font-size:.9rem}
           <rect x="20" y="20" width="380" height="340" fill="var(--bg)" stroke="var(--wall)" stroke-width="3"/>
           <g stroke="var(--wall)" stroke-width="3"><line x1="20" y1="105" x2="400" y2="105"/><line x1="20" y1="190" x2="400" y2="190"/><line x1="20" y1="275" x2="400" y2="275"/></g>
           <g font-size="15" fill="var(--muted)"><text x="30" y="70">3. etg</text><text x="30" y="155">2. etg</text><text x="30" y="240">1. etg</text><text x="30" y="325">Kjeller</text></g>
-          <rect x="140" y="26" width="135" height="243" fill="var(--egen)" fill-opacity=".2" stroke="var(--egen)" stroke-width="3" stroke-dasharray="8 5"/>
+          <rect x="140" y="26" width="135" height="243" fill="var(--wall)" fill-opacity=".45" stroke="var(--muted)" stroke-width="2" stroke-dasharray="8 5"/>
           <rect x="236" y="20" width="26" height="340" fill="var(--soft)" stroke="var(--line)"/>
           <line x1="246" y1="350" x2="246" y2="30" stroke="var(--avl)" stroke-width="10"/>
           <line x1="256" y1="350" x2="256" y2="30" stroke="var(--kv)" stroke-width="4"/>
@@ -691,7 +680,7 @@ footer{padding-block:var(--s5);color:var(--muted);font-size:.9rem}
           <g font-size="15" fill="var(--fg)"><text x="282" y="62">Sjakten rives,</text><text x="282" y="80">avløp og vann</text><text x="282" y="98">skiftes</text><text x="282" y="140">Nytt rørskap</text><text x="282" y="158">i hver leilighet</text></g>
           <line x1="232" y1="136" x2="278" y2="136" stroke="var(--fg)" stroke-width="1"/>
         </svg>
-        <ul class="legend"><li><span class="sw" style="background:var(--egen)"></span>Toalettrom og sjakt som rives og bygges opp igjen</li><li><span class="sw" style="box-shadow:inset 0 0 0 2.5px var(--kv)"></span>Nytt rørskap</li></ul>
+        <ul class="legend"><li><span class="sw" style="background:var(--wall)"></span>Toalettrom og sjakt som rives og bygges opp igjen</li><li><span class="sw" style="box-shadow:inset 0 0 0 2.5px var(--kv)"></span>Nytt rørskap</li></ul>
       </div>
       <div class="prose">
         <p class="stor">Her rives hele kassen, én side om gangen. Det er en større jobb, og den planlegges for seg.</p>
@@ -815,7 +804,7 @@ footer{padding-block:var(--s5);color:var(--muted);font-size:.9rem}
   </div></div>
 </section>
 
-<footer><div class="w">Øvre Ljan Boligsameie III. Utarbeidet av Byggeveiledning AS på oppdrag fra styret. Kart fra Kartverket.</div></footer>
+<footer><div class="w"><p class="bare-skjerm" style="margin-bottom:8px"><a href="brosjyre-midtasen.pdf">Last ned brosjyren som PDF</a></p>Øvre Ljan Boligsameie III. Utarbeidet av Byggeveiledning AS på oppdrag fra styret. Kart fra Kartverket.</div></footer>
 
 <script>
 const S=[
@@ -844,11 +833,6 @@ const navn=o=>`Midtåsen ${o.slice(0,2)} ${o.slice(2)}`;
 /* polygoner */
 const poly=(o,interaktiv)=>`<polygon class="opp${o===EGEN?" egen":""}" data-o="${o}" points="${POLY[o]}"${interaktiv?` tabindex="0" role="button" aria-label="${navn(o)}"`:""}/>`;
 document.getElementById("kart-opp").innerHTML=Object.keys(POLY).map(o=>poly(o,true)).join("");
-
-/* befaring */
-document.getElementById("befaring").innerHTML=["52","54","57","59"].map(b=>`<div class="bblokk"><h3>Midtåsen ${b}</h3><div class="oppg">`+
-  ["A","B"].map(o=>{const r=S.filter(x=>x[1]===b+o);let c="";for(const e of [3,2,1])for(const s of ["venstre","høyre"]){const x=r.find(y=>y[2]===e&&y[3]===s);c+=`<i class="${IKKE.includes(x[0])?"ikke":""}" title="Seksjon ${x[0]}"></i>`}
-  return `<div><div class="ruter">${c}</div><span>${o}</span></div>`}).join("")+`</div></div>`).join("");
 
 /* steg */
 function tegn(o){
