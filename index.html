@@ -399,7 +399,7 @@ footer{padding-block:var(--s5);color:var(--muted);font-size:.9rem}
       <li><h3>Oppstart i februar 2027</h3><p>Rørene i sjaktene legges én oppgang om gangen. Ingen oppgang blir planlagt eller startet før beboerne der er informert.</p></li>
       <li class="v"><h3>Alt skjer utenfor leiligheten</h3><p>Sameiet legger stammen klar ute i oppgangen. Det er ikke krav om at du gjør noe inne hos deg nå, for vannrørene lekker ikke i dag.</p></li>
       <li class="a"><h3>Avløpet får et nytt rør inni det gamle</h3><p>Ingen vegger rives. Toalett og sluk kan ikke brukes i en kort periode, og du får beskjed i god tid.</p></li>
-      <li class="a"><h3>Avløpet fornyes i april og mai</h3><p>Mens det pågår, står det midlertidige toaletter ute. Derfor gjøres det om våren, når været er bedre.</p></li>
+      <li class="a"><h3>Avløpet fornyes fra april 2027</h3><p>Mens det pågår, står det midlertidige toaletter ute. Derfor gjøres det fra april, når været er bedre.</p></li>
       <li class="e"><h3>59 A planlegges for seg</h3><p>Beboerne der har valgt å rive og bygge opp sjakt og toalettrom på nytt. Det er en større jobb, så den planlegges sammen med dem.</p></li>
     </ul>
     <div class="ansvar">
@@ -643,7 +643,7 @@ footer{padding-block:var(--s5);color:var(--muted);font-size:.9rem}
         <h3 style="font-size:1.5rem">Slik merker du det</h3>
         <ul>
           <li>Du får beskjed i god tid før det er din stamme.</li>
-          <li>Arbeidet gjøres i april og mai 2027.</li>
+          <li>Arbeidet gjøres i 2. og 3. kvartal 2027, fra april.</li>
           <li>Toalett og sluk kan ikke brukes mens strømpen legges og herder. Da står det midlertidige toaletter ute. Hvor lenge, får du vite når datoene er satt.</li>
           <li>Rørleggeren trenger å komme inn til toalett og sluk. Både vegghengte og gulvstående toaletter går fint.</li>
         </ul>
@@ -747,7 +747,7 @@ footer{padding-block:var(--s5);color:var(--muted);font-size:.9rem}
     <div class="gantt">
       <div class="akse" aria-hidden="true"><span class="aar">2027</span><span>K2</span><span>K3</span><span>K4</span><span class="aar">2028</span><span>K2</span><span>K3</span><span>K4</span><span class="aar">2029</span><span>K2</span><span>K3</span><span>K4</span></div>
       <div class="rad"><h3>Rør i sjaktene, fra februar 2027</h3><div class="spor"><i class="kv" style="left:2.78%;width:25%"></i></div><p>Oppgang for oppgang, med rørskap i gangene. Hver oppgang blir informert før noe planlegges der.</p></div>
-      <div class="rad"><h3>Avløp, rørfornying, april og mai 2027</h3><div class="spor"><i class="avl" style="left:8.33%;width:5.56%"></i></div><p>Stamme for stamme. Midlertidige toaletter står ute mens arbeidet pågår, derfor gjøres det om våren.</p></div>
+      <div class="rad"><h3>Avløp, rørfornying, 2. og 3. kvartal 2027</h3><div class="spor"><i class="avl" style="left:8.33%;width:16.67%"></i></div><p>Stamme for stamme. Midlertidige toaletter står ute mens arbeidet pågår, derfor starter det i april, når været er bedre.</p></div>
       <div class="rad"><h3>Kobling til ny stamme</h3><div class="spor"><i class="lys" style="left:33.33%;width:66.67%"></i></div><p>Når du pusser opp, når du ber om det, eller når det gamle røret gir seg.</p></div>
       <div class="rad"><h3>Midtåsen 59 A</h3><div class="spor"><em>Planlegges sammen med beboerne</em></div><p>Eget prosjekt, utenfor fellesprosjektet.</p></div>
     </div>
@@ -911,7 +911,7 @@ function svar(r){
     ["Hva koster det?",n===27
       ?"Du betaler fellesdelen for vann, men ikke for avløp. Kobling inn til deg betaler du selv, og bare når du har sagt ja til en skriftlig pris."
       :"Du betaler den samme fellesdelen som alle andre i fellesprosjektet. Kobling inn til deg betaler du selv, og bare når du har sagt ja til en skriftlig pris."],
-    ["Når?",n===27?"Arbeidet i sjaktene starter i februar 2027. Ingenting planlegges eller starter i oppgangen din før dere er informert.":"Arbeidet i sjaktene starter i februar 2027, og avløpet fornyes i april og mai 2027, med midlertidige toaletter ute. Ingenting planlegges eller starter i oppgangen din før dere er informert."]];}
+    ["Når?",n===27?"Arbeidet i sjaktene starter i februar 2027. Ingenting planlegges eller starter i oppgangen din før dere er informert.":"Arbeidet i sjaktene starter i februar 2027, og avløpet fornyes i 2. og 3. kvartal 2027, med midlertidige toaletter ute. Ingenting planlegges eller starter i oppgangen din før dere er informert."]];}
   if(IKKE.includes(n))rad.push(["Befaringen","Vi har ikke vært hos deg ennå. Det trengs ikke nå, fordi arbeidet skjer i gangen. Vi kommer når noe skal gjøres hos deg."]);
   return `<article class="svarkort ${type}"><div><h3>Seksjon ${n}, ${navn(o)}</h3><p>${e}. etasje ${s}, ${esc(nv)}</p></div><dl>${rad.map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join("")}</dl><p class="lenker">${lenker.map(l=>`<a href="${l[0]}">${l[1]}</a>`).join("")}</p></article>`;
 }
